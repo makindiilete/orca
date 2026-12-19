@@ -10,6 +10,7 @@ import {
 import { StructuredSessionTeardownRefusedError } from '../../../../shared/worktree/removal/structured-session-teardown-refusal'
 import { settleBeforeDeadline } from './settle-before-deadline'
 import { sweepNotebookKernelsForWorktree } from './notebook-kernel-worktree-teardown'
+import { sweepTsLanguageServersForWorktree } from './ts-language-server-worktree-teardown'
 import {
   clearStoppedPtyState,
   sweepProviderByPrefix,
@@ -93,6 +94,7 @@ export async function killAllProcessesForWorktree(
     sweeps
   )
   void notebookSweep.catch(() => undefined)
+  const tsLanguageServerSweep = sweepTsLanguageServersForWorktree(worktreeId, deadline, sweeps)
   const stopAttempts = new Map<string, Promise<boolean>>()
   const stopPty = (
     ptyId: string,
@@ -183,6 +185,7 @@ export async function killAllProcessesForWorktree(
   }
   const structured = await structuredSweep
   await notebookSweep
+  await tsLanguageServerSweep
   const structuredStopped = structured.closed
   let runtimeResult: { stopped: number }
   let providerStopped: number
