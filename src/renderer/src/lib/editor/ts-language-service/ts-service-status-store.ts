@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { useAppStore } from '@/store/index'
 import type { TsServiceStatus } from '../../../../../shared/editor/ts-language-service/ts-language-service-types'
 import { resyncTsServiceWorktree } from './ts-service-documents'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 
 const MEMORY_POLL_MS = 5000
 
@@ -146,7 +147,11 @@ export function useTsServiceMemoryPolling(active: boolean): void {
       return
     }
     void refreshTsServiceStatuses(true)
-    const timer = setInterval(() => void refreshTsServiceStatuses(true), MEMORY_POLL_MS)
-    return () => clearInterval(timer)
+    // Pauses while the window is hidden; RAM is only read while the switch is on screen.
+    return installWindowVisibilityInterval({
+      run: () => void refreshTsServiceStatuses(true),
+      intervalMs: MEMORY_POLL_MS,
+      slowWhileUnfocused: true
+    })
   }, [active, anyRunning])
 }

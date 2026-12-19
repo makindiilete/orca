@@ -31,35 +31,6 @@ type ServerItem = Monaco.languages.CompletionItem & {
   handle?: TsServiceDocumentHandle
 }
 
-const KIND_NAMES = [
-  '',
-  'Text',
-  'Method',
-  'Function',
-  'Constructor',
-  'Field',
-  'Variable',
-  'Class',
-  'Interface',
-  'Module',
-  'Property',
-  'Unit',
-  'Value',
-  'Enum',
-  'Keyword',
-  'Snippet',
-  'Color',
-  'File',
-  'Reference',
-  'Folder',
-  'EnumMember',
-  'Constant',
-  'Struct',
-  'Event',
-  'Operator',
-  'TypeParameter'
-] as const
-
 function documentation(
   doc: LspCompletionItem['documentation']
 ): Monaco.IMarkdownString | undefined {
@@ -75,12 +46,39 @@ export function registerTsServiceCompletions(
   languages: string[]
 ): Monaco.IDisposable {
   const kinds = monaco.languages.CompletionItemKind
+  // LSP CompletionItemKind 1..25, in order.
+  const lspKinds = [
+    kinds.Text,
+    kinds.Method,
+    kinds.Function,
+    kinds.Constructor,
+    kinds.Field,
+    kinds.Variable,
+    kinds.Class,
+    kinds.Interface,
+    kinds.Module,
+    kinds.Property,
+    kinds.Unit,
+    kinds.Value,
+    kinds.Enum,
+    kinds.Keyword,
+    kinds.Snippet,
+    kinds.Color,
+    kinds.File,
+    kinds.Reference,
+    kinds.Folder,
+    kinds.EnumMember,
+    kinds.Constant,
+    kinds.Struct,
+    kinds.Event,
+    kinds.Operator,
+    kinds.TypeParameter
+  ]
   const toItem = (
     item: LspCompletionItem,
     fallback: Monaco.IRange,
     handle: TsServiceDocumentHandle
   ): ServerItem => {
-    const kindName = KIND_NAMES[item.kind ?? 0] || 'Text'
     const edit = item.textEdit
     const range =
       edit && 'range' in edit
@@ -96,7 +94,7 @@ export function registerTsServiceCompletions(
             description: item.labelDetails.description
           }
         : item.label,
-      kind: kinds[kindName as keyof typeof kinds] ?? kinds.Text,
+      kind: lspKinds[(item.kind ?? 1) - 1] ?? kinds.Text,
       detail: item.detail,
       documentation: documentation(item.documentation),
       sortText: item.sortText,

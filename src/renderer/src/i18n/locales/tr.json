@@ -1119,7 +1119,8 @@
       "promptDescription": "Bu projelerde TypeScript sunucuları zaten açık. Her biri siz kapatana kadar bellek kullanır.",
       "stopOthers": "Diğerlerini kapat ve aç",
       "turnOnAnyway": "Yine de aç",
-      "statusAriaLabel": "TypeScript dil sunucusu: {{label}}"
+      "statusAriaLabel": "TypeScript dil sunucusu: {{label}}",
+      "short": "TS"
     }
   },
   "githubChecks": {

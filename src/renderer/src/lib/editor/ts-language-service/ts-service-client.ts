@@ -53,6 +53,7 @@ export async function requestTsService<T>(
       method,
       params: method.startsWith('textDocument/') ? { textDocument: { uri: '' }, ...params } : params
     })
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: shape follows the LSP spec for `method`; the server is the project's own typescript-language-server.
     return token?.isCancellationRequested ? null : ((result ?? null) as T | null)
   } catch {
     return null

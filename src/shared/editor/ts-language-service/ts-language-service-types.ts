@@ -43,5 +43,5 @@ export const TS_SERVICE_REQUEST_METHODS = [
 export type TsServiceRequestMethod = (typeof TS_SERVICE_REQUEST_METHODS)[number]
 
 export function isTsServiceRequestMethod(method: unknown): method is TsServiceRequestMethod {
-  return TS_SERVICE_REQUEST_METHODS.includes(method as TsServiceRequestMethod)
+  return TS_SERVICE_REQUEST_METHODS.some((allowed) => allowed === method)
 }

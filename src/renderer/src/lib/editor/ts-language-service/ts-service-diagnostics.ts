@@ -17,6 +17,16 @@ type LspDiagnostic = {
   tags?: number[]
 }
 
+function isLspDiagnostic(value: unknown): value is LspDiagnostic {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'range' in value &&
+    'message' in value &&
+    typeof value.message === 'string'
+  )
+}
+
 function toSeverity(monaco: typeof Monaco, severity: number | undefined): Monaco.MarkerSeverity {
   switch (severity) {
     case 2:
@@ -25,6 +35,7 @@ function toSeverity(monaco: typeof Monaco, severity: number | undefined): Monaco
       return monaco.MarkerSeverity.Info
     case 4:
       return monaco.MarkerSeverity.Hint
+    case undefined:
     default:
       return monaco.MarkerSeverity.Error
   }
@@ -37,7 +48,9 @@ function toMarker(monaco: typeof Monaco, diagnostic: LspDiagnostic): Monaco.edit
     message: diagnostic.message,
     source: TS_SERVICE_MARKER_SOURCE,
     code: diagnostic.code === undefined ? undefined : String(diagnostic.code),
-    tags: diagnostic.tags?.filter((tag) => tag === 1 || tag === 2) as Monaco.MarkerTag[] | undefined
+    tags: diagnostic.tags?.flatMap((tag) =>
+      tag === 1 ? [monaco.MarkerTag.Unnecessary] : tag === 2 ? [monaco.MarkerTag.Deprecated] : []
+    )
   }
 }
 
@@ -59,7 +72,7 @@ export function registerTsServiceDiagnostics(monaco: typeof Monaco): Monaco.IDis
   const offDiagnostics = window.api.tsLanguageService.onDiagnostics(
     (event: TsServiceDiagnosticsEvent) => {
       for (const model of modelsFor(monaco, event.worktreeId, event.filePath)) {
-        const markers = (event.diagnostics as LspDiagnostic[]).map((d) => toMarker(monaco, d))
+        const markers = event.diagnostics.filter(isLspDiagnostic).map((d) => toMarker(monaco, d))
         monaco.editor.setModelMarkers(model, TS_SERVICE_MARKER_OWNER, markers)
         marked.add(model)
       }

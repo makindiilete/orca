@@ -27500,7 +27500,8 @@
       "promptDescription": "Ya hay servidores de TypeScript activos en estos proyectos. Cada uno usa memoria hasta que lo desactives.",
       "stopOthers": "Desactivar los demás y activar",
       "turnOnAnyway": "Activar de todos modos",
-      "statusAriaLabel": "Servidor de lenguaje TypeScript: {{label}}"
+      "statusAriaLabel": "Servidor de lenguaje TypeScript: {{label}}",
+      "short": "TS"
     }
   },
   "accounts": {

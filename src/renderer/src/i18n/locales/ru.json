@@ -1218,7 +1218,8 @@
       "promptDescription": "Серверы TypeScript уже работают для этих проектов. Каждый занимает память, пока вы его не выключите.",
       "stopOthers": "Выключить остальные и включить",
       "turnOnAnyway": "Всё равно включить",
-      "statusAriaLabel": "Языковой сервер TypeScript: {{label}}"
+      "statusAriaLabel": "Языковой сервер TypeScript: {{label}}",
+      "short": "TS"
     }
   },
   "githubChecks": {

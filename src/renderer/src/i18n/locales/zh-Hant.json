@@ -1110,7 +1110,8 @@
       "promptDescription": "這些專案已開啟 TypeScript 伺服器。每個伺服器在關閉前都會佔用記憶體。",
       "stopOthers": "關閉其他並開啟",
       "turnOnAnyway": "仍然開啟",
-      "statusAriaLabel": "TypeScript 語言伺服器：{{label}}"
+      "statusAriaLabel": "TypeScript 語言伺服器：{{label}}",
+      "short": "TS"
     }
   },
   "githubChecks": {

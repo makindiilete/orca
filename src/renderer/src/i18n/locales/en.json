@@ -1133,7 +1133,8 @@
       "promptDescription": "TypeScript servers are already on for these projects. Each one uses memory until you turn it off.",
       "stopOthers": "Turn off the others and turn on",
       "turnOnAnyway": "Turn on anyway",
-      "statusAriaLabel": "TypeScript language server: {{label}}"
+      "statusAriaLabel": "TypeScript language server: {{label}}",
+      "short": "TS"
     }
   },
   "githubChecks": {

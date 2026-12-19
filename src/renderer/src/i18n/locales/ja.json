@@ -27041,7 +27041,8 @@
       "promptDescription": "これらのプロジェクトではすでに TypeScript サーバーが動作しています。オフにするまで、それぞれメモリを使用します。",
       "stopOthers": "他をオフにしてオンにする",
       "turnOnAnyway": "このままオンにする",
-      "statusAriaLabel": "TypeScript 言語サーバー: {{label}}"
+      "statusAriaLabel": "TypeScript 言語サーバー: {{label}}",
+      "short": "TS"
     }
   },
   "featureTips": {

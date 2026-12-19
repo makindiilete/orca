@@ -1,5 +1,6 @@
 import type * as Monaco from 'monaco-editor'
 import { useAppStore } from '@/store/index'
+import { subscribeAppStoreKeys } from '@/store/use-app-store-keys'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
 
 const SYNC_DEBOUNCE_MS = 250
@@ -40,14 +41,16 @@ function watchEnabledWorktrees(): void {
     return
   }
   watchingSettings = true
-  useAppStore.subscribe((state, previous) => {
-    const next = state.settings?.typescriptLanguageServiceWorktreeIds
-    const before = previous.settings?.typescriptLanguageServiceWorktreeIds
+  let before = useAppStore.getState().settings?.typescriptLanguageServiceWorktreeIds
+  subscribeAppStoreKeys(['settings'], () => {
+    const next = useAppStore.getState().settings?.typescriptLanguageServiceWorktreeIds
     if (next === before) {
       return
     }
+    const previous = before
+    before = next
     for (const worktreeId of next ?? []) {
-      if (!before?.includes(worktreeId)) {
+      if (!previous?.includes(worktreeId)) {
         resyncTsServiceWorktree(worktreeId)
       }
     }

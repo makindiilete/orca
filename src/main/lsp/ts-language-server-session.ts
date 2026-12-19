@@ -90,20 +90,22 @@ export function startTsLanguageServerSession(
     new StreamMessageReader(child.stdout),
     new StreamMessageWriter(child.stdin)
   )
-  connection.onNotification('textDocument/publishDiagnostics', (params) => {
-    const { uri, diagnostics } = params as { uri: string; diagnostics: unknown[] }
-    options.onDiagnostics(uri, Array.isArray(diagnostics) ? diagnostics : [])
-  })
-  connection.onNotification('$/progress', (params) => {
-    const kind = (params as { value?: { kind?: string } }).value?.kind
+  connection.onNotification(
+    'textDocument/publishDiagnostics',
+    ({ uri, diagnostics }: { uri: string; diagnostics: unknown }) => {
+      options.onDiagnostics(uri, Array.isArray(diagnostics) ? diagnostics : [])
+    }
+  )
+  connection.onNotification('$/progress', (params: { value?: { kind?: string } }) => {
+    const kind = params.value?.kind
     if (kind === 'begin') {
       dispatch({ type: 'progress-begin' })
     } else if (kind === 'end') {
       dispatch({ type: 'progress-end' })
     }
   })
-  connection.onRequest('workspace/configuration', (params) =>
-    ((params as { items?: unknown[] }).items ?? []).map(() => null)
+  connection.onRequest('workspace/configuration', (params: { items?: unknown[] }) =>
+    (params.items ?? []).map(() => null)
   )
   connection.onRequest('workspace/applyEdit', () => ({ applied: false }))
   // Progress tokens, capability registrations and anything else need only an empty success.

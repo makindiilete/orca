@@ -42,7 +42,9 @@ export function TypeScriptServiceStatusSegment(): React.JSX.Element | null {
           <FileCode2
             className={`size-3 shrink-0 ${view.on ? 'text-foreground' : ''} ${view.busy ? 'animate-pulse' : ''}`}
           />
-          <span className={`text-[11px] font-medium ${view.on ? 'text-foreground' : ''}`}>TS</span>
+          <span className={`text-[11px] font-medium ${view.on ? 'text-foreground' : ''}`}>
+            {t('editor.tsLanguageService.short', 'TS')}
+          </span>
           <span className={`text-[11px] ${view.failed ? 'text-destructive' : ''}`}>
             {view.label}
           </span>

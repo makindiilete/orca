@@ -27041,7 +27041,8 @@
       "promptDescription": "这些项目已开启 TypeScript 服务器。每个服务器在关闭前都会占用内存。",
       "stopOthers": "关闭其他并开启",
       "turnOnAnyway": "仍然开启",
-      "statusAriaLabel": "TypeScript 语言服务器：{{label}}"
+      "statusAriaLabel": "TypeScript 语言服务器：{{label}}",
+      "short": "TS"
     }
   },
   "featureTips": {
