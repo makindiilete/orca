@@ -5,6 +5,8 @@ import { getTsServiceStatus, onTsServiceStatusesChanged } from './ts-service-sta
 import { toMonacoRange, type LspRange } from './ts-service-client'
 
 export const TS_SERVICE_MARKER_OWNER = 'ts-language-service'
+/** Quick fixes read our markers back by this source. */
+export const TS_SERVICE_MARKER_SOURCE = 'typescript'
 
 type LspDiagnostic = {
   range: LspRange
@@ -33,7 +35,7 @@ function toMarker(monaco: typeof Monaco, diagnostic: LspDiagnostic): Monaco.edit
     ...toMonacoRange(diagnostic.range),
     severity: toSeverity(monaco, diagnostic.severity),
     message: diagnostic.message,
-    source: diagnostic.source ?? 'ts',
+    source: TS_SERVICE_MARKER_SOURCE,
     code: diagnostic.code === undefined ? undefined : String(diagnostic.code),
     tags: diagnostic.tags?.filter((tag) => tag === 1 || tag === 2) as Monaco.MarkerTag[] | undefined
   }

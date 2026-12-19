@@ -51,7 +51,7 @@ export async function requestTsService<T>(
       worktreeId: handle.worktreeId,
       filePath: handle.filePath,
       method,
-      params: { textDocument: { uri: '' }, ...params }
+      params: method.startsWith('textDocument/') ? { textDocument: { uri: '' }, ...params } : params
     })
     return token?.isCancellationRequested ? null : ((result ?? null) as T | null)
   } catch {
