@@ -113,10 +113,8 @@ export function useRuntimeFileListForWorktree({
     (runtimeEnvironmentId !== null || connectionId !== undefined) && query !== undefined
   const remoteQuery = usesRuntimePathSearch ? query.trim() : ''
   const remoteQueryTooLarge = usesRuntimePathSearch && isQuickOpenRemoteQueryTooLarge(remoteQuery)
-  const includeIgnored = useAppStoreKey(
-    'settings',
-    (settings) => settings?.showGitIgnoredFiles ?? true
-  )
+  // Fork: like VS Code, Go to file skips git-ignored files (dist, node_modules); the tree setting stays separate.
+  const includeIgnored: boolean = false
   const followSymlinks = useAppStoreKey(
     'settings',
     (settings) => settings?.followSymlinkedDirectories ?? false

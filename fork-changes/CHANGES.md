@@ -6,6 +6,22 @@ Each entry: what it does, why, the commits, how it was proved, and anything left
 
 ---
 
+## 7. Go to file skips git-ignored folders (dist, node_modules)
+
+**Branch:** `feat/quick-open-skip-ignored`
+
+**What:** Go to file (Cmd+P) no longer lists files Git ignores, such as `dist/` and `node_modules/`, like VS Code. The Files tree still follows Settings → Appearance → "Show Git-ignored files", so `dist` stays visible there.
+
+**Why:** one setting, on by default, drove both the tree and Go to file. On a small Nest.js project that put 13,647 `dist` and `node_modules` files into Go to file next to 246 real ones, and `dist/user/dto/create-user.dto.d.ts` came above `src/user/dto/create-user.dto.ts`.
+
+**Details:** Go to file always asks for the listing without ignored files, locally and on remote hosts. Ignored files you may still want, such as `.env`, are also left out, as in VS Code; open them from the tree. In a plain folder that is not a Git repo, `.gitignore` has no effect (ripgrep reads it only inside a repo), the same as before.
+
+**Proved:** ripgrep with Orca's two argument sets on the Nest.js project: 13,647 ignored files with the ignored pass, 0 without. Hidden e2e on a seeded repo with ignored `dist/` and `node_modules/` copies of `create-user.dto`: Go to file shows only `src/user/dto/create-user.dto.ts` while the tree setting is on.
+
+![Go to file skips ignored folders](screenshots/quick-open-skips-ignored.png)
+
+---
+
 ## 6. AI next edit ("Tab Tab Tab", like Cursor)
 
 **Branches:** `feat/ai-next-edit-provider` → `feat/ai-next-edit-ui` · **Commits:** `84c2f41ef37` (engine), `cdfde4fb81d` (context filter, hunks), `3b665b78896` (editor), `81754fd3733` (switch, status item, settings)
