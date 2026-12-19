@@ -17,7 +17,7 @@ export type TsServiceStatus = {
 
 export type TsServiceDiagnosticsEvent = {
   worktreeId: string
-  uri: string
+  filePath: string
   diagnostics: unknown[]
 }
 

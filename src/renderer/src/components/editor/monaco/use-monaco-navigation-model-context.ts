@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import type { editor } from 'monaco-editor'
 import { registerNavigationModelContext } from '@/lib/editor/navigation/monaco-code-navigation'
+import { attachTsServiceDocument } from '@/lib/editor/ts-language-service/ts-service-documents'
 
-/** Keeps Monaco go-to-definition / navigation context bound to the mounted editor's active model. */
+/** Keeps navigation context and the TypeScript language server bound to the mounted editor's active model. */
 export function useMonacoNavigationModelContext(params: {
   mountedEditor: editor.IStandaloneCodeEditor | null
   modelUri: string
@@ -17,13 +18,19 @@ export function useMonacoNavigationModelContext(params: {
     }
     const registerCurrent = (): (() => void) => {
       const model = mountedEditor.getModel()
-      return model
-        ? registerNavigationModelContext(model.uri.toString(), {
-            worktreeId,
-            filePath,
-            relativePath
-          })
-        : () => {}
+      if (!model) {
+        return () => {}
+      }
+      const unregisterContext = registerNavigationModelContext(model.uri.toString(), {
+        worktreeId,
+        filePath,
+        relativePath
+      })
+      const detachTsService = attachTsServiceDocument(model, worktreeId, filePath)
+      return () => {
+        unregisterContext()
+        detachTsService()
+      }
     }
     let unregister = registerCurrent()
     const modelSub = mountedEditor.onDidChangeModel(() => {

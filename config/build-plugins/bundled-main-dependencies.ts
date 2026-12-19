@@ -24,5 +24,8 @@ export const BUNDLED_MAIN_DEPENDENCIES = new Set([
   'qrcode',
   // Cold Windows Defender scans each loose file on first read; ~1,250 files froze the window after paint.
   'electron-updater',
-  'posthog-node'
+  'posthog-node',
+  // The TS language server ships as one ?asset&asarUnpack file; externalizing would skip the asset copy.
+  'typescript-language-server',
+  'vscode-jsonrpc'
 ])

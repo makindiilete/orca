@@ -32,6 +32,15 @@ export const BITBUCKET_IPC_CHANNELS = [
   'bitbucket:status'
 ] as const
 
+export const TS_LANGUAGE_SERVICE_IPC_CHANNELS = [
+  'tsLanguageService:enable',
+  'tsLanguageService:disable',
+  'tsLanguageService:statuses',
+  'tsLanguageService:sync',
+  'tsLanguageService:close',
+  'tsLanguageService:request'
+] as const
+
 export const EXPORT_IPC_CHANNELS = ['export:html-to-pdf'] as const
 export const FEEDBACK_IPC_CHANNELS = ['feedback:submit'] as const
 export const LINK_PREVIEW_IPC_CHANNELS = ['linkPreview:get'] as const
@@ -56,6 +65,10 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(NOTEBOOK_IPC_CHANNELS, async (ipc) => {
     const { registerNotebookHandlers } = await import('../notebook')
     registerNotebookHandlers(store, ipc)
+  })
+  registerLazyIpcHandleGroup(TS_LANGUAGE_SERVICE_IPC_CHANNELS, async (ipc) => {
+    const { registerTsLanguageServiceHandlers } = await import('../ts-language-service')
+    registerTsLanguageServiceHandlers(store, ipc)
   })
   registerLazyIpcHandleGroup(PET_IPC_CHANNELS, async (ipc) => {
     const { registerPetHandlers } = await import('../pets/pet')

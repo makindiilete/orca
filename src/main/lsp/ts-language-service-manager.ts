@@ -1,6 +1,6 @@
 import { access } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isPathInsideOrEqual } from '../../shared/file-access/cross-platform-path'
 import type {
   TsServiceDiagnosticsEvent,
@@ -122,8 +122,8 @@ export function createTsLanguageServiceManager(options: TsLanguageServiceManager
           }
         },
         onDiagnostics: (uri, diagnostics) => {
-          if (projects.get(worktreeId) === project) {
-            options.onDiagnostics({ worktreeId, uri, diagnostics })
+          if (projects.get(worktreeId) === project && uri.startsWith('file:')) {
+            options.onDiagnostics({ worktreeId, filePath: fileURLToPath(uri), diagnostics })
           }
         }
       })
@@ -177,7 +177,15 @@ export function createTsLanguageServiceManager(options: TsLanguageServiceManager
       params: unknown
     ): Promise<unknown> {
       const session = sessionFor(worktreeId, filePath)
-      return session ? session.request(method, params) : null
+      if (!session) {
+        return null
+      }
+      // The renderer never names a document: main pins every request to the authorized file.
+      const pinned = {
+        ...(params && typeof params === 'object' ? params : {}),
+        textDocument: { uri: pathToFileURL(filePath).href }
+      }
+      return session.request(method, method.startsWith('textDocument/') ? pinned : params)
     },
 
     async stopAll(): Promise<void> {
