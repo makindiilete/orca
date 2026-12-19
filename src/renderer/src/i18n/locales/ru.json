@@ -1200,6 +1200,25 @@
         "stoppedBySignal": "Остановлено сигналом {{signal}}.",
         "timedOut": "Время ожидания истекло."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "Недоступно",
+      "notLocal": "Помощь TypeScript работает только для проектов на этом компьютере.",
+      "noTypeScript": "В этом проекте нет TypeScript. Установите его (npm i -D typescript) и повторите попытку.",
+      "failed": "Остановлен",
+      "failedDescription": "Сервер TypeScript неожиданно остановился. Нажмите, чтобы запустить его снова.",
+      "offDescription": "Нажмите, чтобы включить помощь TypeScript (типы при наведении, ошибки, быстрые исправления, подсказки) для этого проекта.",
+      "starting": "Запуск…",
+      "loading": "Загрузка проекта…",
+      "onDescription": "Нажмите, чтобы выключить и освободить память.",
+      "on": "Вкл.",
+      "off": "Выкл.",
+      "menuItem": "Помощь TypeScript",
+      "promptTitle": "Включить TypeScript для {{project}}?",
+      "promptDescription": "Серверы TypeScript уже работают для этих проектов. Каждый занимает память, пока вы его не выключите.",
+      "stopOthers": "Выключить остальные и включить",
+      "turnOnAnyway": "Всё равно включить",
+      "statusAriaLabel": "Языковой сервер TypeScript: {{label}}"
     }
   },
   "githubChecks": {

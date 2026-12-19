@@ -27023,6 +27023,25 @@
         "stoppedBySignal": "已因信号 {{signal}} 停止。",
         "timedOut": "已超时。"
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "不可用",
+      "notLocal": "TypeScript 帮助仅适用于本机上的项目。",
+      "noTypeScript": "此项目中没有 TypeScript。请安装 (npm i -D typescript) 后重试。",
+      "failed": "已停止",
+      "failedDescription": "TypeScript 服务器意外停止。点击以重新启动。",
+      "offDescription": "点击为此项目开启 TypeScript 帮助（悬停类型、错误、快速修复、提示）。",
+      "starting": "正在启动…",
+      "loading": "正在加载项目…",
+      "onDescription": "点击关闭并释放其内存。",
+      "on": "开",
+      "off": "关",
+      "menuItem": "TypeScript 帮助",
+      "promptTitle": "为 {{project}} 开启 TypeScript？",
+      "promptDescription": "这些项目已开启 TypeScript 服务器。每个服务器在关闭前都会占用内存。",
+      "stopOthers": "关闭其他并开启",
+      "turnOnAnyway": "仍然开启",
+      "statusAriaLabel": "TypeScript 语言服务器：{{label}}"
     }
   },
   "featureTips": {

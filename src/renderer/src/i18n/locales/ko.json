@@ -27040,6 +27040,25 @@
         "stoppedBySignal": "{{signal}} 시그널로 중지되었습니다.",
         "timedOut": "시간이 초과되었습니다."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "사용할 수 없음",
+      "notLocal": "TypeScript 도움말은 이 컴퓨터의 프로젝트에서만 작동합니다.",
+      "noTypeScript": "이 프로젝트에 TypeScript가 없습니다. 설치(npm i -D typescript)한 후 다시 시도하세요.",
+      "failed": "중지됨",
+      "failedDescription": "TypeScript 서버가 예기치 않게 중지되었습니다. 클릭하여 다시 시작하세요.",
+      "offDescription": "클릭하면 이 프로젝트의 TypeScript 도움말(호버 시 타입, 오류, 빠른 수정, 힌트)을 켭니다.",
+      "starting": "시작 중…",
+      "loading": "프로젝트 로드 중…",
+      "onDescription": "클릭하면 끄고 메모리를 해제합니다.",
+      "on": "켜짐",
+      "off": "꺼짐",
+      "menuItem": "TypeScript 도움말",
+      "promptTitle": "{{project}}에서 TypeScript를 켤까요?",
+      "promptDescription": "이 프로젝트들에서 이미 TypeScript 서버가 실행 중입니다. 끌 때까지 각각 메모리를 사용합니다.",
+      "stopOthers": "다른 서버를 끄고 켜기",
+      "turnOnAnyway": "그래도 켜기",
+      "statusAriaLabel": "TypeScript 언어 서버: {{label}}"
     }
   },
   "featureTips": {

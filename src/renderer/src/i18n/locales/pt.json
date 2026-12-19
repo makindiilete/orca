@@ -562,6 +562,25 @@
         "stoppedBySignal": "Interrompido por {{signal}}.",
         "timedOut": "Tempo esgotado."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "Indisponível",
+      "notLocal": "A ajuda do TypeScript só funciona em projetos neste computador.",
+      "noTypeScript": "Este projeto não tem TypeScript. Instale-o (npm i -D typescript) e tente novamente.",
+      "failed": "Parado",
+      "failedDescription": "O servidor TypeScript parou inesperadamente. Clique para iniciá-lo de novo.",
+      "offDescription": "Clique para ativar a ajuda do TypeScript (tipos ao passar o cursor, erros, correções rápidas, dicas) neste projeto.",
+      "starting": "Iniciando…",
+      "loading": "Carregando projeto…",
+      "onDescription": "Clique para desativar e liberar a memória.",
+      "on": "Ativado",
+      "off": "Desativado",
+      "menuItem": "Ajuda do TypeScript",
+      "promptTitle": "Ativar o TypeScript para {{project}}?",
+      "promptDescription": "Já há servidores TypeScript ativos nestes projetos. Cada um usa memória até ser desativado.",
+      "stopOthers": "Desativar os outros e ativar",
+      "turnOnAnyway": "Ativar mesmo assim",
+      "statusAriaLabel": "Servidor de linguagem TypeScript: {{label}}"
     }
   },
   "notifications": {

@@ -1101,6 +1101,25 @@
         "stoppedBySignal": "{{signal}} sinyaliyle durduruldu.",
         "timedOut": "Zaman aşımına uğradı."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "Kullanılamıyor",
+      "notLocal": "TypeScript yardımı yalnızca bu bilgisayardaki projelerde çalışır.",
+      "noTypeScript": "Bu projede TypeScript yok. Yükleyin (npm i -D typescript) ve tekrar deneyin.",
+      "failed": "Durdu",
+      "failedDescription": "TypeScript sunucusu beklenmedik şekilde durdu. Yeniden başlatmak için tıklayın.",
+      "offDescription": "Bu projede TypeScript yardımını (üzerine gelince türler, hatalar, hızlı düzeltmeler, ipuçları) açmak için tıklayın.",
+      "starting": "Başlatılıyor…",
+      "loading": "Proje yükleniyor…",
+      "onDescription": "Kapatmak ve belleğini boşaltmak için tıklayın.",
+      "on": "Açık",
+      "off": "Kapalı",
+      "menuItem": "TypeScript Yardımı",
+      "promptTitle": "{{project}} için TypeScript açılsın mı?",
+      "promptDescription": "Bu projelerde TypeScript sunucuları zaten açık. Her biri siz kapatana kadar bellek kullanır.",
+      "stopOthers": "Diğerlerini kapat ve aç",
+      "turnOnAnyway": "Yine de aç",
+      "statusAriaLabel": "TypeScript dil sunucusu: {{label}}"
     }
   },
   "githubChecks": {

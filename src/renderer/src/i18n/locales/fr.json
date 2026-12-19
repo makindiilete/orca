@@ -27732,6 +27732,25 @@
         "stoppedBySignal": "Arrêté par {{signal}}.",
         "timedOut": "Délai dépassé."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "Indisponible",
+      "notLocal": "L'aide TypeScript ne fonctionne que pour les projets sur cet ordinateur.",
+      "noTypeScript": "Pas de TypeScript dans ce projet. Installez-le (npm i -D typescript), puis réessayez.",
+      "failed": "Arrêté",
+      "failedDescription": "Le serveur TypeScript s'est arrêté de façon inattendue. Cliquez pour le redémarrer.",
+      "offDescription": "Cliquez pour activer l'aide TypeScript (types au survol, erreurs, correctifs rapides, indications) pour ce projet.",
+      "starting": "Démarrage…",
+      "loading": "Chargement du projet…",
+      "onDescription": "Cliquez pour le désactiver et libérer sa mémoire.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "menuItem": "Aide TypeScript",
+      "promptTitle": "Activer TypeScript pour {{project}} ?",
+      "promptDescription": "Des serveurs TypeScript sont déjà actifs pour ces projets. Chacun utilise de la mémoire jusqu'à ce que vous le désactiviez.",
+      "stopOthers": "Désactiver les autres et activer",
+      "turnOnAnyway": "Activer quand même",
+      "statusAriaLabel": "Serveur de langage TypeScript : {{label}}"
     }
   },
   "checksPanel": {

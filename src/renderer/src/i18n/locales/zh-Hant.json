@@ -1092,6 +1092,25 @@
         "stoppedBySignal": "已由 {{signal}} 停止。",
         "timedOut": "逾時。"
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "無法使用",
+      "notLocal": "TypeScript 說明僅適用於本機上的專案。",
+      "noTypeScript": "此專案中沒有 TypeScript。請安裝 (npm i -D typescript) 後再試一次。",
+      "failed": "已停止",
+      "failedDescription": "TypeScript 伺服器意外停止。按一下以重新啟動。",
+      "offDescription": "按一下為此專案開啟 TypeScript 說明（懸停類型、錯誤、快速修正、提示）。",
+      "starting": "正在啟動…",
+      "loading": "正在載入專案…",
+      "onDescription": "按一下關閉並釋放其記憶體。",
+      "on": "開",
+      "off": "關",
+      "menuItem": "TypeScript 說明",
+      "promptTitle": "為 {{project}} 開啟 TypeScript？",
+      "promptDescription": "這些專案已開啟 TypeScript 伺服器。每個伺服器在關閉前都會佔用記憶體。",
+      "stopOthers": "關閉其他並開啟",
+      "turnOnAnyway": "仍然開啟",
+      "statusAriaLabel": "TypeScript 語言伺服器：{{label}}"
     }
   },
   "githubChecks": {

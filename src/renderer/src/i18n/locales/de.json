@@ -1100,6 +1100,25 @@
         "stoppedBySignal": "Gestoppt durch {{signal}}.",
         "timedOut": "Zeitüberschreitung."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "Nicht verfügbar",
+      "notLocal": "TypeScript-Hilfe läuft nur für Projekte auf diesem Computer.",
+      "noTypeScript": "Kein TypeScript in diesem Projekt. Installiere es (npm i -D typescript) und versuche es erneut.",
+      "failed": "Gestoppt",
+      "failedDescription": "Der TypeScript-Server wurde unerwartet beendet. Klicke, um ihn neu zu starten.",
+      "offDescription": "Klicke, um die TypeScript-Hilfe (Typen beim Hovern, Fehler, Schnellkorrekturen, Hinweise) für dieses Projekt einzuschalten.",
+      "starting": "Wird gestartet…",
+      "loading": "Projekt wird geladen…",
+      "onDescription": "Klicke zum Ausschalten und um seinen Speicher freizugeben.",
+      "on": "An",
+      "off": "Aus",
+      "menuItem": "TypeScript-Hilfe",
+      "promptTitle": "TypeScript für {{project}} einschalten?",
+      "promptDescription": "Für diese Projekte laufen bereits TypeScript-Server. Jeder belegt Speicher, bis du ihn ausschaltest.",
+      "stopOthers": "Die anderen ausschalten und einschalten",
+      "turnOnAnyway": "Trotzdem einschalten",
+      "statusAriaLabel": "TypeScript-Sprachserver: {{label}}"
     }
   },
   "githubChecks": {

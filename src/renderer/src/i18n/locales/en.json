@@ -1115,6 +1115,25 @@
         "stoppedBySignal": "Stopped by {{signal}}.",
         "timedOut": "Timed out."
       }
+    },
+    "tsLanguageService": {
+      "unavailable": "Not available",
+      "notLocal": "TypeScript help runs only for projects on this computer.",
+      "noTypeScript": "No TypeScript in this project. Install it (npm i -D typescript), then try again.",
+      "failed": "Stopped",
+      "failedDescription": "The TypeScript server stopped unexpectedly. Click to start it again.",
+      "offDescription": "Click to turn on TypeScript help (types on hover, errors, quick fixes, hints) for this project.",
+      "starting": "Starting…",
+      "loading": "Loading project…",
+      "onDescription": "Click to turn it off and free its memory.",
+      "on": "On",
+      "off": "Off",
+      "menuItem": "TypeScript Help",
+      "promptTitle": "Turn on TypeScript for {{project}}?",
+      "promptDescription": "TypeScript servers are already on for these projects. Each one uses memory until you turn it off.",
+      "stopOthers": "Turn off the others and turn on",
+      "turnOnAnyway": "Turn on anyway",
+      "statusAriaLabel": "TypeScript language server: {{label}}"
     }
   },
   "githubChecks": {
