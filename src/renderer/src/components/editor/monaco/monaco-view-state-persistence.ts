@@ -178,6 +178,8 @@ export function resolveMountedEditorAutoFocus(params: {
         active === matchedRequest.focusedAtOpen?.deref()
       )
     }
-    return true
+    // Arrow-key browsing in the explorer opens previews without a focus request; keep the tree focused.
+    const active = typeof document !== 'undefined' ? document.activeElement : null
+    return !(active instanceof Element && active.closest('[data-orca-explorer-shell]') !== null)
   }
 }

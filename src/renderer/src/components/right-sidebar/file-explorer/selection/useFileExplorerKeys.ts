@@ -4,6 +4,7 @@ import type React from 'react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { createKeyboardPreviewScheduler } from './file-explorer-keyboard-preview'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import type { InlineInput } from '../mutations/file-explorer-inline-input-row'
@@ -51,6 +52,7 @@ export function useFileExplorerKeys(opts: {
   selectedPaths: Set<string>
   selectedNode: TreeNode | null
   activateNode: (node: TreeNode) => void
+  previewNode: (node: TreeNode) => void
   moveSelection: (targetPath: string, mode: SelectionMode) => void
   toggleDir: (worktreeId: string, dirPath: string) => void
   startRename: (node: TreeNode) => void
@@ -80,10 +82,12 @@ export function useFileExplorerKeys(opts: {
   selectedNodeRef.current = opts.selectedNode
   const pathOwnerRef = useRef(opts.pathOwner)
   const onOpenSearchRef = useRef(opts.onOpenSearch)
+  const previewNodeRef = useRef(opts.previewNode)
   useLayoutEffect(() => {
     pathOwnerRef.current = opts.pathOwner
     onOpenSearchRef.current = opts.onOpenSearch
-  }, [opts.pathOwner, opts.onOpenSearch])
+    previewNodeRef.current = opts.previewNode
+  }, [opts.pathOwner, opts.onOpenSearch, opts.previewNode])
   const startRenameRef = useRef(opts.startRename)
   startRenameRef.current = opts.startRename
   const requestDeleteRef = useRef(opts.requestDelete)
@@ -144,6 +148,11 @@ export function useFileExplorerKeys(opts: {
     )
 
     const isDirExpanded = (path: string): boolean => expandedPathsRef.current.has(path)
+
+    const preview = createKeyboardPreviewScheduler(
+      () => selectedNodeRef.current?.path ?? null,
+      (node) => previewNodeRef.current(node)
+    )
 
     const onKeyDown = (e: KeyboardEvent): void => {
       if (!rightSidebarOpen || rightSidebarTab !== 'explorer' || inlineInputRef.current) {
@@ -214,7 +223,8 @@ export function useFileExplorerKeys(opts: {
               moveSelection: moveSelectionRef.current,
               toggleDir: toggleDirRef.current,
               scrollToIndex: scrollToIndexRef.current,
-              focusRowAtIndex: rowFocus.focusRowAtIndex
+              focusRowAtIndex: rowFocus.focusRowAtIndex,
+              previewFile: preview.schedule
             }
           },
           e
@@ -304,6 +314,7 @@ export function useFileExplorerKeys(opts: {
 
     addAppKeyListener('keydown', onKeyDown)
     return () => {
+      preview.cancel()
       rowFocus.cancel()
       removeAppKeyListener('keydown', onKeyDown)
     }

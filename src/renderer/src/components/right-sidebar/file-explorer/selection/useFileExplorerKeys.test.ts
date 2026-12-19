@@ -78,6 +78,7 @@ function renderExplorerKeys(
         selectedPaths: new Set(),
         selectedNode: null,
         activateNode: () => {},
+        previewNode: () => {},
         moveSelection: () => {},
         toggleDir: () => {},
         startRename: () => {},

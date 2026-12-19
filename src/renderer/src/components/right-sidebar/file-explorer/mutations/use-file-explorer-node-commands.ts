@@ -39,6 +39,7 @@ type UseFileExplorerNodeCommandsParams = {
   requestDeleteAll: (nodes: TreeNode[]) => void
   refreshDir: (dirPath: string) => Promise<void>
   handleClick: (node: TreeNode) => void
+  handleKeyboardPreview: (node: TreeNode) => void
   toggleDir: (worktreeId: string, dirPath: string) => void
   scrollToIndex: (index: number) => void
   onOpenSearch?: (options?: OpenExplorerSearchOptions) => void
@@ -73,6 +74,7 @@ export function useFileExplorerNodeCommands({
   requestDeleteAll,
   refreshDir,
   handleClick,
+  handleKeyboardPreview,
   toggleDir,
   scrollToIndex,
   onOpenSearch,
@@ -103,6 +105,7 @@ export function useFileExplorerNodeCommands({
     selectedPaths,
     selectedNode,
     activateNode,
+    previewNode: handleKeyboardPreview,
     moveSelection,
     toggleDir,
     startRename,

@@ -108,6 +108,7 @@ export type NavigationHandlers = {
   toggleDir: (worktreeId: string, dirPath: string) => void
   scrollToIndex: (index: number) => void
   focusRowAtIndex: (index: number) => void
+  previewFile?: (node: TreeNode) => void
 }
 
 export type NavigationContext = {
@@ -171,6 +172,10 @@ export function applyFileExplorerNavigation(ctx: NavigationContext, e: KeyboardE
   // Scroll before focusing so large virtualized jumps (PageDown/End) mount the target row without losing explorer focus.
   ctx.handlers.scrollToIndex(resolved.targetIndex)
   ctx.handlers.focusRowAtIndex(resolved.targetIndex)
+  // Symlinks resolve on explicit activation only (their targets may be TCC-protected).
+  if (mode === 'replace' && !targetNode.isDirectory && !targetNode.isSymlink) {
+    ctx.handlers.previewFile?.(targetNode)
+  }
   return true
 }
 

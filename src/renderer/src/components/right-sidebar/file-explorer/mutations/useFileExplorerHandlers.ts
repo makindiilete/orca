@@ -46,6 +46,7 @@ type UseFileExplorerHandlersParams = {
 type UseFileExplorerHandlersReturn = {
   handleClick: (node: TreeNode) => void
   handleDoubleClick: (node: TreeNode) => void
+  handleKeyboardPreview: (node: TreeNode) => void
 }
 
 export async function activateFileExplorerNode(args: {
@@ -60,6 +61,7 @@ export async function activateFileExplorerNode(args: {
   markPathAsDirectory: (path: string) => void
   setSelectedPath: (path: string) => void
   preview?: boolean
+  focusEditor?: boolean
 }): Promise<void> {
   const {
     node,
@@ -141,7 +143,7 @@ export async function activateFileExplorerNode(args: {
     {
       preview: args.preview ?? true,
       // Hand focus to the editor even if rich-editor mounting finishes after the row takes browser focus.
-      focusEditor: true,
+      focusEditor: args.focusEditor ?? true,
       // Suppress runtime fallback for explicit local opens.
       suppressActiveRuntimeFallback: fileRuntimeEnvironmentId === null
     }
@@ -166,7 +168,7 @@ export function useFileExplorerHandlers({
     fileId?: string
   } | null>(null)
   const openNode = useCallback(
-    (node: TreeNode, preview: boolean) => {
+    (node: TreeNode, preview: boolean, focusEditor = true) => {
       const click: NonNullable<typeof lastClick.current> = {
         worktreeId: activeWorktreeId,
         path: node.path
@@ -195,7 +197,8 @@ export function useFileExplorerHandlers({
         statPath,
         markPathAsDirectory,
         setSelectedPath,
-        preview
+        preview,
+        focusEditor
       })
     },
     [
@@ -227,5 +230,11 @@ export function useFileExplorerHandlers({
     [activeWorktreeId, makePreviewFilePermanent, openNode]
   )
 
-  return { handleClick, handleDoubleClick }
+  // Arrow-key browsing keeps focus in the tree so the next arrow still moves the selection.
+  const handleKeyboardPreview = useCallback(
+    (node: TreeNode) => openNode(node, true, false),
+    [openNode]
+  )
+
+  return { handleClick, handleDoubleClick, handleKeyboardPreview }
 }
