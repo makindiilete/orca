@@ -34,6 +34,14 @@ export const BITBUCKET_IPC_CHANNELS = [
   'bitbucket:status'
 ] as const
 
+export const AI_NEXT_EDIT_IPC_CHANNELS = [
+  'aiNextEdit:predict',
+  'aiNextEdit:cancel',
+  'aiNextEdit:status',
+  'aiNextEdit:saveApiKey',
+  'aiNextEdit:clearApiKey'
+] as const
+
 export const TS_LANGUAGE_SERVICE_IPC_CHANNELS = [
   'tsLanguageService:enable',
   'tsLanguageService:disable',
@@ -71,6 +79,10 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(TS_LANGUAGE_SERVICE_IPC_CHANNELS, async (ipc) => {
     const { registerTsLanguageServiceHandlers } = await import('../ts-language-service')
     registerTsLanguageServiceHandlers(store, ipc)
+  })
+  registerLazyIpcHandleGroup(AI_NEXT_EDIT_IPC_CHANNELS, async (ipc) => {
+    const { registerAiNextEditHandlers } = await import('../ai-next-edit')
+    registerAiNextEditHandlers(store, ipc)
   })
   registerLazyIpcHandleGroup(EDITOR_KEYBINDINGS_IPC_CHANNELS, async (ipc) => {
     const { registerEditorKeybindingsHandlers } = await import('../editor-keybindings')

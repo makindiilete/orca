@@ -27,5 +27,7 @@ export const BUNDLED_MAIN_DEPENDENCIES = new Set([
   'posthog-node',
   // The TS language server ships as one ?asset&asarUnpack file; externalizing would skip the asset copy.
   'typescript-language-server',
-  'vscode-jsonrpc'
+  'vscode-jsonrpc',
+  // AI next-edit calls the Messages API from main; bundling keeps packaging free of extra node_modules.
+  '@anthropic-ai/sdk'
 ])

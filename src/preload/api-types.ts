@@ -22,6 +22,7 @@ import type {
 } from './api/agent-usage/agent-usage-api'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { TsLanguageServiceApi } from './api/ts-language-service/ts-language-service-api'
+import type { AiNextEditApi } from './api/ai-next-edit/ai-next-edit-api'
 import type { EditorKeybindingsApi } from './api/editor-keybindings/editor-keybindings-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { AutomationsApi } from './api/automations/automation-api'
@@ -180,6 +181,7 @@ export type PreloadApi = {
   updater: UpdaterApi
   notebook: FilesystemApi['notebook']
   tsLanguageService: TsLanguageServiceApi
+  aiNextEdit: AiNextEditApi
   editorKeybindings: EditorKeybindingsApi
   docPreview: DocPreviewApi['docPreview']
   stats: StatsApi

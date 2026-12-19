@@ -85,6 +85,10 @@ export type GlobalSettings = GlobalSettingsBase & {
   editorRemoteJsonSchemas?: boolean
   /** Worktrees whose TypeScript language server the user switched on; absent = none. */
   typescriptLanguageServiceWorktreeIds?: string[]
+  /** AI next-edit suggestions in the editor, one switch for every project; absent = off. */
+  aiNextEditEnabled?: boolean
+  /** Daily USD limit for AI next-edit on this machine; absent = NEXT_EDIT_DEFAULT_DAILY_CAP_USD. */
+  aiNextEditDailyCapUsd?: number
   /** Persisted opt-out for browser spellcheck noise in rich Markdown editing surfaces. */
   richMarkdownSpellcheckEnabled?: boolean
   /** View newly opened Markdown files start in (see markdown-default-view-mode.ts); absent = Rich. */
