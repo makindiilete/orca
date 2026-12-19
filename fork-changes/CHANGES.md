@@ -6,6 +6,22 @@ Each entry: what it does, why, the commits, how it was proved, and anything left
 
 ---
 
+## 5. Image previews stay on screen (fix)
+
+**Branch:** `feat/explorer-arrow-preview` · **Commit:** `9782c05226b`
+
+**What:** opening one image after another in the preview tab, by click or by arrow key, now shows each image. Before, the first image showed and every later one fell back to the last normal tab (for example a `.md` file), so arrowing through a folder of PNGs seemed to do nothing.
+
+**Why:** an upstream bug, not caused by entry 4. Replacing an image preview reaches the window as two updates. Main's update still names the old normal tab as selected, so the window showed that file. The follow-up activation selected the new image in its group but never updated the visible file. Text files hid the bug because the code editor re-selects its file when it mounts.
+
+**Details:** `activateTab` has a new opt-in `syncSurface` flag that also sets the visible file when the tab's workspace is active. Only the "select the tab main just drew" step of opening an editor tab uses it.
+
+**Proved:** hidden e2e. Arrowing through `01-1.png → 01-2.png → 01-3.png → .md` shows each file, and mouse clicks from one PNG to the next keep the clicked one. It failed the same way before the fix (`Received: "03-snapshot.md"`). Text-file arrow and click checks still pass.
+
+![Image previews](screenshots/arrow-preview-images.png)
+
+---
+
 ## 4. Arrow keys open files in the preview tab (explorer)
 
 **Branch:** `feat/explorer-arrow-preview` · **Commit:** `5228fd48ad9`
