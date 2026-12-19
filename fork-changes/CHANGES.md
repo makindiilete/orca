@@ -6,25 +6,31 @@ Each entry: what it does, why, the commits, how it was proved, and anything left
 
 ---
 
-## 6. AI next-edit engine (in progress, no UI yet)
+## 6. AI next edit ("Tab Tab Tab", like Cursor)
 
-**Branch:** `feat/ai-next-edit-provider` · **Commit:** `84c2f41ef37`
+**Branches:** `feat/ai-next-edit-provider` → `feat/ai-next-edit-ui` · **Commits:** `84c2f41ef37` (engine), `cdfde4fb81d` (context filter, hunks), `3b665b78896` (editor), `81754fd3733` (switch, status item, settings)
 
-**What:** the main-process half of Cursor-style "Tab Tab Tab" suggestions. Given the open file, the cursor and recent edits, it asks Claude Haiku 5.5 for the most likely next edit and returns one replacement. Nothing in the editor uses it yet.
+**What:** while you type, Claude Haiku 5.5 guesses your next edit. A guess on the cursor line shows as gray ghost text; a guess elsewhere shows as a crossed-out edit with a jump arrow. Tab accepts, and if the guess had several parts, the next part shows at once. Esc dismisses. A status-bar item ("AI · $0.04 / $1.00") opens a small panel with the switch and today's spend. Settings → Editor has the switch, the daily limit and an optional saved key.
 
-**Why:** you asked for AI next-edit prediction like Cursor's. A test run (piece 0) found Haiku got 19 of 20 Nest.js edits right, at about 1 s per suggestion and about $0.0001 each.
+**Why:** you asked for AI next-edit prediction like Cursor's. A test run (piece 0) found Haiku got 19 of 20 Nest.js edits right, at under 1 s and about $0.0001 per suggestion.
 
 **Details:**
 
-- One global switch (`aiNextEditEnabled`), off by default, plus a daily USD cap (`aiNextEditDailyCapUsd`, default $1) that this machine enforces. Cancelled requests count toward the cap too.
-- It waits 300 ms after the last request, and a newer request from the same editor cancels the older one at once.
-- `.env*`, keys and other secret files, and files Git ignores, are never sent.
-- Credentials: an optional saved key (encrypted like Orca's other API keys), otherwise the SDK's own lookup (`ANTHROPIC_API_KEY`, then the `ant auth login` sign-in).
-- The model sits behind a small provider interface, so a faster model can replace it later.
+- One global switch (`aiNextEditEnabled`), off by default, plus a daily USD limit (`aiNextEditDailyCapUsd`, default $1) that this machine enforces.
+- Manners: it asks only at pauses (250 ms in the editor, 300 ms in main). It never asks again at a spot you dismissed until the code there changes or 2 minutes pass. After 3 dismissals in a row it stays quiet for 20 s. Typing over a guess that doesn't match hides it. Tab indents as usual when no guess is shown.
+- Tab works even when the cursor sits in leading whitespace. Monaco's own Tab rule skips that case, so a keybinding rule takes it over while a guess is visible.
+- Context: about 30 lines each side of the cursor, your last 5 edits (in any file) and outlines of up to 3 related open files. That is how follow-ups work across files: rename a method in one file, open the file that calls it, and the matching edit is suggested there. There is no automatic jump to the other file.
+- Privacy: `.env*`, keys and other secret files, and files Git ignores, are never sent, not even as related files or recent edits. Files are named by their path inside the project, so your home folder never leaves the machine.
+- Credentials: an optional saved key (encrypted like Orca's other API keys), otherwise `ANTHROPIC_API_KEY` or the `ant auth login` sign-in. Without either, the status item says "Sign in needed".
+- The status item shows only while a code file is the active tab, not on diffs.
 
-**Proved:** one parser test (a reply always turns into the right edit and never cuts an emoji in half; it fails when that guard is removed). A script ran the real engine against Haiku and checked six cases: an edit back (`getUsers` → `findAll`), an older request superseded by a newer one, a cancel mid-request, a $0 cap, the switch off, and a `.env.local` file blocked. Warm requests take 0.7–0.8 s; the first one takes 1.3–4.7 s.
+**Proved:** a hidden e2e run in a seeded Nest.js project with real Haiku calls. With the cursor in the leading whitespace of an empty line in `create()`, Haiku suggested `this.users.push(user); return user;` and Tab inserted it. After Esc, triggering at the same spot again made no new request (spend unchanged at $0.0001114). The status panel and the settings group render. Without a sign-in, the status item says "Sign in needed". One round-trip test proves the hunk splitter; it fails when an offset bug is planted.
 
-**Open:** the editor UI (pieces 2–5).
+![Ghost text](screenshots/ai-next-edit-ghost.png)
+![Status panel](screenshots/ai-next-edit-status.png)
+![Settings](screenshots/ai-next-edit-settings.png)
+
+**Open:** no automatic jump to edits in other files (you open the file and the guess appears). Remote (SSH) worktrees get suggestions too, but Git-ignore checks run only for local repos, so on remote hosts only the secret-file rule applies.
 
 ---
 
