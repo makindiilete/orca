@@ -63,6 +63,15 @@ export async function refreshTsServiceStatuses(withMemory: boolean): Promise<voi
   mergeStatuses(await window.api.tsLanguageService.statuses({ withMemory }).catch(() => []))
 }
 
+export function getTsServiceStatus(worktreeId: string): TsServiceStatus | undefined {
+  ensureSubscribed()
+  return state.statuses.find((status) => status.worktreeId === worktreeId)
+}
+
+export function onTsServiceStatusesChanged(listener: () => void): () => void {
+  return subscribe(listener)
+}
+
 export function isTsServiceSwitchedOn(worktreeId: string): boolean {
   return (
     useAppStore.getState().settings?.typescriptLanguageServiceWorktreeIds?.includes(worktreeId) ??

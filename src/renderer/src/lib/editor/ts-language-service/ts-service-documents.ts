@@ -32,6 +32,27 @@ export type TsServiceDocumentHandle = {
 }
 
 const documents = new Map<Monaco.editor.ITextModel, TsServiceDocumentHandle>()
+let watchingSettings = false
+
+// Why: the settings broadcast from main can land after enable() resolves, so resend on the change itself.
+function watchEnabledWorktrees(): void {
+  if (watchingSettings) {
+    return
+  }
+  watchingSettings = true
+  useAppStore.subscribe((state, previous) => {
+    const next = state.settings?.typescriptLanguageServiceWorktreeIds
+    const before = previous.settings?.typescriptLanguageServiceWorktreeIds
+    if (next === before) {
+      return
+    }
+    for (const worktreeId of next ?? []) {
+      if (!before?.includes(worktreeId)) {
+        resyncTsServiceWorktree(worktreeId)
+      }
+    }
+  })
+}
 
 /** Only switched-on, local projects send text to main; everything else stays on tree-sitter. */
 export function isTsServiceWorktreeEnabled(worktreeId: string): boolean {
@@ -92,6 +113,7 @@ export function attachTsServiceDocument(
     }
   }
   documents.set(model, handle)
+  watchEnabledWorktrees()
   void send()
   const changeSub = model.onDidChangeContent(() => {
     if (timer) {

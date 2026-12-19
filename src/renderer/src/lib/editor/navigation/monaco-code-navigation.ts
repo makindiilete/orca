@@ -38,6 +38,7 @@ import {
 } from './monaco-navigation-providers'
 import { resolveSymbolDefinitions } from './symbol-definition-resolver'
 import { MAX_PARSE_BYTES } from './tree-sitter-runtime'
+import { registerTsServiceProviders } from '../ts-language-service/ts-service-providers'
 
 export { getNavigationModelContext, registerNavigationModelContext, type NavigationModelContext }
 
@@ -275,7 +276,8 @@ export function installMonacoCodeNavigation(monaco: typeof Monaco): () => void {
       resolveModelNavContext,
       rememberCrossFileTarget
     }),
-    ...registerAstEditorFeatures(monaco)
+    ...registerAstEditorFeatures(monaco),
+    ...registerTsServiceProviders(monaco)
   ]
 
   return () => {

@@ -7,6 +7,7 @@ import type { RegisterExtraProvidersDeps } from './monaco-navigation-providers'
 import type { DefinitionSearchHost } from './symbol-definition-resolver'
 import { formatHoverMarkdownBlocks, resolveSymbolHoverPreview } from './symbol-hover-resolver'
 import { MAX_PARSE_BYTES } from './tree-sitter-runtime'
+import { provideTsServiceHover } from '../ts-language-service/ts-service-hover'
 
 export function registerNavigationHover(
   monaco: typeof Monaco,
@@ -19,6 +20,10 @@ export function registerNavigationHover(
     async provideHover(model, position, token) {
       if (token.isCancellationRequested || model.getValueLength() > MAX_PARSE_BYTES) {
         return null
+      }
+      const serverHover = await provideTsServiceHover(model, position, token)
+      if (serverHover || token.isCancellationRequested) {
+        return serverHover
       }
       const word = model.getWordAtPosition(position)
       if (!word?.word) {
