@@ -39,6 +39,7 @@ import {
 import { resolveSymbolDefinitions } from './symbol-definition-resolver'
 import { MAX_PARSE_BYTES } from './tree-sitter-runtime'
 import { registerTsServiceProviders } from '../ts-language-service/ts-service-providers'
+import { registerAiNextEdit } from '../ai-next-edit/next-edit-inline-provider'
 
 export { getNavigationModelContext, registerNavigationModelContext, type NavigationModelContext }
 
@@ -279,7 +280,8 @@ export function installMonacoCodeNavigation(monaco: typeof Monaco): () => void {
       rememberCrossFileTarget
     }),
     ...registerAstEditorFeatures(monaco),
-    ...registerTsServiceProviders(monaco)
+    ...registerTsServiceProviders(monaco),
+    registerAiNextEdit(monaco)
   ]
 
   return () => {
