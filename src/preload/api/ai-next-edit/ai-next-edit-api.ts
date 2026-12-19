@@ -3,6 +3,7 @@ import type {
   NextEditResult,
   NextEditStatus
 } from '../../../shared/editor/ai-next-edit/ai-next-edit-types'
+import type { NextEditStatsEvent } from '../../../shared/editor/ai-next-edit/next-edit-stats'
 
 export type AiNextEditApi = {
   predict: (request: NextEditRequest) => Promise<NextEditResult>
@@ -11,4 +12,5 @@ export type AiNextEditApi = {
   saveApiKey: (args: { apiKey: string }) => Promise<void>
   clearApiKey: () => Promise<void>
   warm: () => Promise<void>
+  record: (event: NextEditStatsEvent) => Promise<void>
 }

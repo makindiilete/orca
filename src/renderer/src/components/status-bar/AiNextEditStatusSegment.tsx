@@ -60,7 +60,7 @@ export function AiNextEditStatusSegment(): React.JSX.Element | null {
   }
   return (
     <AiNextEditPopoverSegment
-      view={{ state, spentTodayUsd, capUsd }}
+      view={{ state, spentTodayUsd, capUsd, stats: status?.stats }}
       open={open}
       onOpenChange={setOpen}
       onToggle={() => {

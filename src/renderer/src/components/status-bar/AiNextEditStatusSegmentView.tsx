@@ -5,6 +5,9 @@ import { Progress } from '@/components/ui/progress'
 import { Switch } from '@/components/ui/switch'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import type { NextEditStats } from '../../../../shared/editor/ai-next-edit/next-edit-stats'
+import { usd } from './ai-next-edit-format'
+import { AiNextEditUsageTable } from './AiNextEditUsageTable'
 import { STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS } from './composition/status-bar-context-menu-policy'
 
 export type AiNextEditStatusState = 'off' | 'on' | 'capped' | 'no-credentials' | 'error'
@@ -13,10 +16,7 @@ export type AiNextEditStatusView = {
   state: AiNextEditStatusState
   spentTodayUsd: number
   capUsd: number
-}
-
-function usd(value: number): string {
-  return `$${value < 0.1 && value > 0 ? value.toFixed(3) : value.toFixed(2)}`
+  stats?: NextEditStats
 }
 
 function shortLabel(view: AiNextEditStatusView, t: Translate): string {
@@ -110,7 +110,7 @@ export function AiNextEditPopoverSegment({
           <SegmentFace view={view} />
         </button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="end" sideOffset={6} className="w-72">
+      <PopoverContent side="top" align="end" sideOffset={6} className="w-80">
         <div className="space-y-3 p-3">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-medium">
@@ -134,6 +134,7 @@ export function AiNextEditPopoverSegment({
             </div>
             <Progress value={percent} className="h-1.5" />
           </div>
+          {view.stats ? <AiNextEditUsageTable stats={view.stats} /> : null}
           <Button
             variant="ghost"
             size="xs"

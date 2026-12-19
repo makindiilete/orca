@@ -27079,7 +27079,18 @@
       "ariaLabel": "AI 下一处编辑：{{label}}",
       "title": "AI 下一处编辑",
       "spentToday": "今日已用",
-      "openSettings": "上限与密钥设置…"
+      "openSettings": "上限与密钥设置…",
+      "usageTitle": "你的使用情况",
+      "usageToday": "今天",
+      "usageWeek": "7 天",
+      "usageMonth": "30 天",
+      "usageRequests": "付费建议",
+      "usageShown": "已显示",
+      "usageAccepted": "已采纳",
+      "usageKeystrokes": "节省的按键",
+      "usageSpent": "花费",
+      "usageProjection": "写代码的一天约 {{day}}，按 {{days}} 个工作日计算每月约 {{month}}。",
+      "usagePerAccept": "每条采纳的建议约 {{cost}}。"
     }
   },
   "featureTips": {

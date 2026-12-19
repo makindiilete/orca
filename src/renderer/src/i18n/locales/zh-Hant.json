@@ -1127,7 +1127,18 @@
       "ariaLabel": "AI 下一處編輯：{{label}}",
       "title": "AI 下一處編輯",
       "spentToday": "今日已用",
-      "openSettings": "上限與金鑰設定…"
+      "openSettings": "上限與金鑰設定…",
+      "usageTitle": "你的使用情況",
+      "usageToday": "今天",
+      "usageWeek": "7 天",
+      "usageMonth": "30 天",
+      "usageRequests": "付費建議",
+      "usageShown": "已顯示",
+      "usageAccepted": "已採用",
+      "usageKeystrokes": "節省的按鍵",
+      "usageSpent": "花費",
+      "usageProjection": "寫程式的一天約 {{day}}，以 {{days}} 個工作天計算每月約 {{month}}。",
+      "usagePerAccept": "每則採用的建議約 {{cost}}。"
     }
   },
   "githubChecks": {

@@ -3,18 +3,18 @@ import { useAppStore } from '@/store/index'
 import { getNavigationModelContext } from '../navigation/monaco-navigation-context'
 import type { NextEditReplacement } from '../../../../../shared/editor/ai-next-edit/ai-next-edit-types'
 import { splitIntoHunks } from '../../../../../shared/editor/ai-next-edit/next-edit-hunks'
+import { spot, toItem, type Item } from './next-edit-item'
 import { createNextEditManners } from './next-edit-manners'
 import { buildQueue, locateHead, QUEUE_TTL_MS, type Queue } from './next-edit-queue'
 import { createRecentEditsTracker } from './next-edit-recent-edits'
 import { relatedOpenFiles } from './next-edit-related-files'
-import { refreshNextEditStatus, reportNextEditOutcome } from './next-edit-status-store'
+import {
+  noteNextEditAccepted,
+  noteNextEditShown,
+  refreshNextEditStatus,
+  reportNextEditOutcome
+} from './next-edit-status-store'
 
-type Item = Monaco.languages.InlineCompletion & {
-  hunk: NextEditReplacement
-  modelKey: string
-  key: string
-  surroundings: string
-}
 type Items = Monaco.languages.InlineCompletions<Item>
 
 const EMPTY: Items = { items: [] }
@@ -24,47 +24,6 @@ const TRIGGER = 'editor.action.inlineSuggest.trigger'
 const CURSOR_PAUSE_MS = 300
 function enabled(): boolean {
   return useAppStore.getState().settings?.aiNextEditEnabled === true
-}
-
-function spot(
-  model: Monaco.editor.ITextModel,
-  line: number
-): { key: string; surroundings: string } {
-  const from = Math.max(1, line - 2)
-  const to = Math.min(model.getLineCount(), line + 2)
-  const lines: string[] = []
-  for (let n = from; n <= to; n += 1) {
-    lines.push(model.getLineContent(n))
-  }
-  return { key: `${model.uri.toString()}:${line}`, surroundings: lines.join('\n') }
-}
-
-function toItem(
-  model: Monaco.editor.ITextModel,
-  position: Monaco.Position,
-  hunk: NextEditReplacement,
-  monaco: typeof Monaco
-): Item {
-  const cursor = model.getOffsetAt(position)
-  const start = model.getPositionAt(hunk.startOffset)
-  const end = model.getPositionAt(hunk.endOffset)
-  const base = { hunk, modelKey: model.uri.toString(), ...spot(model, position.lineNumber) }
-  const pureInsert = hunk.startOffset === hunk.endOffset
-  if (pureInsert && start.lineNumber === position.lineNumber && hunk.startOffset >= cursor) {
-    // Gray text at the cursor; an insert later on the line keeps the text in between.
-    const between = model.getValue().slice(cursor, hunk.startOffset)
-    return {
-      ...base,
-      insertText: between + hunk.text,
-      range: new monaco.Range(position.lineNumber, position.column, start.lineNumber, start.column)
-    }
-  }
-  return {
-    ...base,
-    insertText: hunk.text,
-    range: new monaco.Range(start.lineNumber, start.column, end.lineNumber, end.column),
-    isInlineEdit: true
-  }
 }
 
 /** Cursor-style next-edit suggestions: gray text at the cursor, crossed-out edits elsewhere. */
@@ -176,10 +135,14 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
       }
       return { items: [toItem(model, position, ordered[0], monaco)], enableForwardStability: true }
     },
+    handleItemDidShow(_completions, item) {
+      noteNextEditShown(item)
+    },
     handleEndOfLifetime(_completions, item, reason) {
       const queue = queues.get(item.modelKey)
       if (reason.kind === monaco.languages.InlineCompletionEndOfLifeReasonKind.Accepted) {
         manners.accepted()
+        noteNextEditAccepted(item.before, item.hunk.text)
         const done = queue?.hunks[0]
         if (!queue || !done || done !== item.hunk) {
           return

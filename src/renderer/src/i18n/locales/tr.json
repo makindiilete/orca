@@ -1136,7 +1136,18 @@
       "ariaLabel": "Yapay zekâ sonraki düzenleme: {{label}}",
       "title": "Yapay zekâ sonraki düzenleme",
       "spentToday": "Bugün harcanan",
-      "openSettings": "Limit ve anahtar ayarları…"
+      "openSettings": "Limit ve anahtar ayarları…",
+      "usageTitle": "Kullanımın",
+      "usageToday": "Bugün",
+      "usageWeek": "7 gün",
+      "usageMonth": "30 gün",
+      "usageRequests": "Ücretli öneriler",
+      "usageShown": "Gösterilen",
+      "usageAccepted": "Kabul edilen",
+      "usageKeystrokes": "Kazanılan tuş vuruşu",
+      "usageSpent": "Harcanan",
+      "usageProjection": "Kod yazdığın bir gün yaklaşık {{day}}, yani {{days}} iş gününde ayda yaklaşık {{month}} tutar.",
+      "usagePerAccept": "Kabul edilen her öneri yaklaşık {{cost}} tutar."
     }
   },
   "githubChecks": {

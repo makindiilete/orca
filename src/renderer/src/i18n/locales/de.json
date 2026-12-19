@@ -1135,7 +1135,18 @@
       "ariaLabel": "KI-Vorschläge: {{label}}",
       "title": "KI-Vorschläge",
       "spentToday": "Heute ausgegeben",
-      "openSettings": "Limit- und Schlüsseleinstellungen…"
+      "openSettings": "Limit- und Schlüsseleinstellungen…",
+      "usageTitle": "Deine Nutzung",
+      "usageToday": "Heute",
+      "usageWeek": "7 Tage",
+      "usageMonth": "30 Tage",
+      "usageRequests": "Bezahlte Vorschläge",
+      "usageShown": "Angezeigt",
+      "usageAccepted": "Angenommen",
+      "usageKeystrokes": "Gesparte Tastenanschläge",
+      "usageSpent": "Ausgegeben",
+      "usageProjection": "Ein Programmiertag kostet etwa {{day}}, also etwa {{month}} im Monat bei {{days}} Arbeitstagen.",
+      "usagePerAccept": "Ein angenommener Vorschlag kostet etwa {{cost}}."
     }
   },
   "githubChecks": {

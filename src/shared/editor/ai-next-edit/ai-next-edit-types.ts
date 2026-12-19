@@ -1,3 +1,5 @@
+import type { NextEditStats } from './next-edit-stats'
+
 /** One recent change the user made, shown to the model as a small diff. */
 export type NextEditRecentEdit = {
   filePath: string
@@ -58,6 +60,7 @@ export type NextEditStatus = {
   spentTodayUsd: number
   capUsd: number
   model: string
+  stats: NextEditStats
 }
 
 export const NEXT_EDIT_DEFAULT_DAILY_CAP_USD = 1

@@ -597,7 +597,18 @@
       "ariaLabel": "Próxima edição com IA: {{label}}",
       "title": "Próxima edição com IA",
       "spentToday": "Gasto hoje",
-      "openSettings": "Limite e chave…"
+      "openSettings": "Limite e chave…",
+      "usageTitle": "Seu uso",
+      "usageToday": "Hoje",
+      "usageWeek": "7 dias",
+      "usageMonth": "30 dias",
+      "usageRequests": "Sugestões pagas",
+      "usageShown": "Mostradas",
+      "usageAccepted": "Aceitas",
+      "usageKeystrokes": "Teclas economizadas",
+      "usageSpent": "Gasto",
+      "usageProjection": "Um dia de programação custa cerca de {{day}}, ou cerca de {{month}} por mês em {{days}} dias úteis.",
+      "usagePerAccept": "Cada sugestão aceita custa cerca de {{cost}}."
     }
   },
   "notifications": {

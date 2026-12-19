@@ -1235,7 +1235,18 @@
       "ariaLabel": "ИИ-подсказки правок: {{label}}",
       "title": "ИИ-подсказки правок",
       "spentToday": "Потрачено сегодня",
-      "openSettings": "Лимит и ключ…"
+      "openSettings": "Лимит и ключ…",
+      "usageTitle": "Ваше использование",
+      "usageToday": "Сегодня",
+      "usageWeek": "7 дней",
+      "usageMonth": "30 дней",
+      "usageRequests": "Оплаченные подсказки",
+      "usageShown": "Показано",
+      "usageAccepted": "Принято",
+      "usageKeystrokes": "Сэкономлено нажатий",
+      "usageSpent": "Потрачено",
+      "usageProjection": "День работы с кодом стоит около {{day}}, то есть около {{month}} в месяц при {{days}} рабочих днях.",
+      "usagePerAccept": "Каждая принятая подсказка стоит около {{cost}}."
     }
   },
   "githubChecks": {

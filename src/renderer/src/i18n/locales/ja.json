@@ -27079,7 +27079,18 @@
       "ariaLabel": "AI 次の編集: {{label}}",
       "title": "AI 次の編集",
       "spentToday": "本日の使用額",
-      "openSettings": "上限とキーの設定…"
+      "openSettings": "上限とキーの設定…",
+      "usageTitle": "利用状況",
+      "usageToday": "今日",
+      "usageWeek": "7日間",
+      "usageMonth": "30日間",
+      "usageRequests": "支払った候補",
+      "usageShown": "表示",
+      "usageAccepted": "採用",
+      "usageKeystrokes": "節約したキー入力",
+      "usageSpent": "支出",
+      "usageProjection": "コーディングする日は約 {{day}}、稼働日 {{days}} 日で月に約 {{month}} です。",
+      "usagePerAccept": "採用した候補 1 件あたり約 {{cost}} です。"
     }
   },
   "featureTips": {

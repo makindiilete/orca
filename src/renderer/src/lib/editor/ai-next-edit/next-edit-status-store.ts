@@ -3,6 +3,10 @@ import type {
   NextEditResult,
   NextEditStatus
 } from '../../../../../shared/editor/ai-next-edit/ai-next-edit-types'
+import {
+  keystrokesSaved,
+  type NextEditStatsEvent
+} from '../../../../../shared/editor/ai-next-edit/next-edit-stats'
 
 export type NextEditOutcome = 'ok' | 'capped' | 'no-credentials' | 'error'
 
@@ -51,6 +55,28 @@ export function reportNextEditOutcome(result: NextEditResult): void {
     case 'superseded':
       break
   }
+}
+
+function noteStats(event: NextEditStatsEvent): void {
+  // Counted on this machine only; no model call.
+  void window.api?.aiNextEdit
+    ?.record(event)
+    .then(refreshNextEditStatus)
+    .catch(() => {})
+}
+
+const shownItems = new WeakSet<object>()
+
+/** Monaco can report the same suggestion as shown more than once. */
+export function noteNextEditShown(item: object): void {
+  if (!shownItems.has(item)) {
+    shownItems.add(item)
+    noteStats({ kind: 'shown' })
+  }
+}
+
+export function noteNextEditAccepted(before: string, after: string): void {
+  noteStats({ kind: 'accepted', keystrokes: keystrokesSaved(before, after) })
 }
 
 export function resetNextEditOutcome(): void {

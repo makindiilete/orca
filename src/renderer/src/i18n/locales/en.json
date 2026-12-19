@@ -1150,7 +1150,18 @@
       "ariaLabel": "AI next edit: {{label}}",
       "title": "AI next edit",
       "spentToday": "Spent today",
-      "openSettings": "Limit and key settings…"
+      "openSettings": "Limit and key settings…",
+      "usageTitle": "Your use",
+      "usageToday": "Today",
+      "usageWeek": "7 days",
+      "usageMonth": "30 days",
+      "usageRequests": "Guesses paid for",
+      "usageShown": "Shown to you",
+      "usageAccepted": "Accepted",
+      "usageKeystrokes": "Keystrokes saved",
+      "usageSpent": "Spent",
+      "usageProjection": "A day you code costs about {{day}}, so about {{month}} a month over {{days}} working days.",
+      "usagePerAccept": "Each accepted guess costs about {{cost}}."
     }
   },
   "githubChecks": {

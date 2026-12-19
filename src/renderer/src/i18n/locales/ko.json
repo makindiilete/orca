@@ -27096,7 +27096,18 @@
       "ariaLabel": "AI 다음 편집: {{label}}",
       "title": "AI 다음 편집",
       "spentToday": "오늘 사용액",
-      "openSettings": "한도 및 키 설정…"
+      "openSettings": "한도 및 키 설정…",
+      "usageTitle": "사용량",
+      "usageToday": "오늘",
+      "usageWeek": "7일",
+      "usageMonth": "30일",
+      "usageRequests": "비용이 든 제안",
+      "usageShown": "표시됨",
+      "usageAccepted": "수락됨",
+      "usageKeystrokes": "절약한 키 입력",
+      "usageSpent": "지출",
+      "usageProjection": "코딩하는 날은 약 {{day}}, 근무일 {{days}}일 기준 한 달에 약 {{month}}입니다.",
+      "usagePerAccept": "수락한 제안 하나에 약 {{cost}}입니다."
     }
   },
   "featureTips": {

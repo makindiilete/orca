@@ -143,7 +143,8 @@ export async function nextEditStatus(store: Store): Promise<NextEditStatus> {
     credentialSource: (await hasSavedAnthropicApiKey()) ? 'saved-key' : 'default',
     spentTodayUsd: await getSpend().spentToday(),
     capUsd: dailyCapUsd(store),
-    model: NEXT_EDIT_MODEL
+    model: NEXT_EDIT_MODEL,
+    stats: await getSpend().summary()
   }
 }
 
@@ -175,6 +176,16 @@ export function registerAiNextEditHandlers(store: Store, ipc: IpcHandleRegistrar
     }
     warmedAt = Date.now()
     await (await getProvider()).warm()
+  })
+  ipc.handle('aiNextEdit:record', async (_event, event: unknown) => {
+    const e: { kind?: unknown; keystrokes?: unknown } =
+      typeof event === 'object' && event !== null ? event : {}
+    if (e.kind === 'shown') {
+      await getSpend().record({ kind: 'shown' })
+    } else if (e.kind === 'accepted' && typeof e.keystrokes === 'number') {
+      const keystrokes = Number.isFinite(e.keystrokes) ? Math.min(100_000, e.keystrokes) : 0
+      await getSpend().record({ kind: 'accepted', keystrokes })
+    }
   })
   ipc.handle('aiNextEdit:clearApiKey', async () => {
     await clearAnthropicApiKey()

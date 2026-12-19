@@ -27788,7 +27788,18 @@
       "ariaLabel": "Prochaine modification IA : {{label}}",
       "title": "Prochaine modification IA",
       "spentToday": "Dépensé aujourd'hui",
-      "openSettings": "Limite et clé…"
+      "openSettings": "Limite et clé…",
+      "usageTitle": "Votre usage",
+      "usageToday": "Aujourd'hui",
+      "usageWeek": "7 jours",
+      "usageMonth": "30 jours",
+      "usageRequests": "Suggestions payées",
+      "usageShown": "Affichées",
+      "usageAccepted": "Acceptées",
+      "usageKeystrokes": "Frappes économisées",
+      "usageSpent": "Dépensé",
+      "usageProjection": "Une journée de code coûte environ {{day}}, soit environ {{month}} par mois sur {{days}} jours ouvrés.",
+      "usagePerAccept": "Chaque suggestion acceptée coûte environ {{cost}}."
     }
   },
   "checksPanel": {
