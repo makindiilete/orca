@@ -51,32 +51,58 @@ async function getProvider(): Promise<NextEditProvider> {
   return provider.instance
 }
 
-/** Never send secret files, or files Git ignores in a local repo (build output, local config). */
-async function blockReason(
-  store: Store,
-  request: NextEditRequest
-): Promise<'secret-file' | 'ignored-file' | null> {
-  const paths = [request.filePath, ...request.related.map((file) => file.filePath)]
-  if (paths.some(isSecretFilePath)) {
-    return 'secret-file'
-  }
+type ContextFilter = { blocked: Set<string>; worktreePath: string | null }
+
+/** Secret files, and files Git ignores in a local repo (build output, local config), are never sent. */
+async function contextFilter(store: Store, request: NextEditRequest): Promise<ContextFilter> {
+  const paths = [
+    request.filePath,
+    ...request.related.map((file) => file.filePath),
+    ...request.recentEdits.map((edit) => edit.filePath)
+  ]
+  const blocked = new Set(paths.filter(isSecretFilePath))
   const parsed = splitWorktreeIdForFilesystem(request.worktreeId)
+  const worktreePath = parsed?.worktreePath ?? null
   const repo = parsed ? store.getRepo(parsed.repoId) : undefined
-  if (!parsed?.worktreePath || !repo || hasRemoteFilesystemOwner(repo)) {
-    return null
+  if (!worktreePath || !repo || hasRemoteFilesystemOwner(repo)) {
+    return { blocked, worktreePath }
   }
-  const inside = paths.filter((path) => isPathInsideOrEqual(parsed.worktreePath, path))
-  const relativePaths = inside.map((path) =>
-    relative(parsed.worktreePath, path).split('\\').join('/')
+  const inside = [...new Set(paths)].filter(
+    (path) => !blocked.has(path) && isPathInsideOrEqual(worktreePath, path)
   )
+  const toRelative = (path: string): string => relative(worktreePath, path).split('\\').join('/')
   try {
-    const ignored = await checkIgnoredPaths(parsed.worktreePath, relativePaths)
-    return ignored.length > 0 ? 'ignored-file' : null
+    const ignored = new Set(await checkIgnoredPaths(worktreePath, inside.map(toRelative)))
+    for (const path of inside) {
+      if (ignored.has(toRelative(path))) {
+        blocked.add(path)
+      }
+    }
   } catch {
     // Folder workspaces without Git have no ignore rules to honour.
-    return null
+  }
+  return { blocked, worktreePath }
+}
+
+/** Drops disallowed context and names files by project-relative path, so home folders never leave the machine. */
+function applyContextFilter(request: NextEditRequest, filter: ContextFilter): NextEditRequest {
+  const label = (path: string): string =>
+    filter.worktreePath && isPathInsideOrEqual(filter.worktreePath, path)
+      ? relative(filter.worktreePath, path).split('\\').join('/')
+      : (path.split(/[\\/]/).at(-1) ?? path)
+  return {
+    ...request,
+    displayPath: label(request.filePath),
+    related: request.related
+      .filter((file) => !filter.blocked.has(file.filePath))
+      .map((file) => ({ ...file, filePath: label(file.filePath) })),
+    recentEdits: request.recentEdits
+      .filter((edit) => !filter.blocked.has(edit.filePath))
+      .map((edit) => ({ ...edit, filePath: label(edit.filePath) }))
   }
 }
+
+const filters = new WeakMap<NextEditRequest, ContextFilter>()
 
 function getService(store: Store): NextEditService {
   service ??= createNextEditService({
@@ -84,7 +110,13 @@ function getService(store: Store): NextEditService {
     spend: getSpend(),
     isEnabled: () => store.getSettings().aiNextEditEnabled === true,
     dailyCapUsd: () => dailyCapUsd(store),
-    blockReason: (request) => blockReason(store, request)
+    blockReason: async (request) => {
+      const filter = filters.get(request) ?? (await contextFilter(store, request))
+      if (!filter.blocked.has(request.filePath)) {
+        return null
+      }
+      return isSecretFilePath(request.filePath) ? 'secret-file' : 'ignored-file'
+    }
   })
   return service
 }
@@ -118,7 +150,10 @@ export function registerAiNextEditHandlers(store: Store, ipc: IpcHandleRegistrar
     if (!isValidRequest(request)) {
       return { status: 'error', message: 'Invalid next-edit request.' }
     }
-    return getService(store).predict(request)
+    const filter = await contextFilter(store, request)
+    const filtered = applyContextFilter(request, filter)
+    filters.set(filtered, filter)
+    return getService(store).predict(filtered)
   })
   ipc.handle('aiNextEdit:cancel', (_event, args: { slot: string }) => {
     if (typeof args?.slot === 'string') {
@@ -129,6 +164,15 @@ export function registerAiNextEditHandlers(store: Store, ipc: IpcHandleRegistrar
   ipc.handle('aiNextEdit:saveApiKey', async (_event, args: { apiKey: string }) => {
     await saveAnthropicApiKey(String(args?.apiKey ?? ''))
     provider = null
+  })
+  let warmedAt = 0
+  ipc.handle('aiNextEdit:warm', async () => {
+    // Connections idle out after a few minutes; warming more often buys nothing.
+    if (store.getSettings().aiNextEditEnabled !== true || Date.now() - warmedAt < 120_000) {
+      return
+    }
+    warmedAt = Date.now()
+    await (await getProvider()).warm()
   })
   ipc.handle('aiNextEdit:clearApiKey', async () => {
     await clearAnthropicApiKey()

@@ -6,5 +6,6 @@ export const aiNextEditApi = {
   cancel: (args) => ipcRenderer.invoke('aiNextEdit:cancel', args),
   status: () => ipcRenderer.invoke('aiNextEdit:status'),
   saveApiKey: (args) => ipcRenderer.invoke('aiNextEdit:saveApiKey', args),
-  clearApiKey: () => ipcRenderer.invoke('aiNextEdit:clearApiKey')
+  clearApiKey: () => ipcRenderer.invoke('aiNextEdit:clearApiKey'),
+  warm: () => ipcRenderer.invoke('aiNextEdit:warm')
 } satisfies PreloadApi['aiNextEdit']

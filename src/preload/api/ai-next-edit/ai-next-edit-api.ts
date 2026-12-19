@@ -10,4 +10,5 @@ export type AiNextEditApi = {
   status: () => Promise<NextEditStatus>
   saveApiKey: (args: { apiKey: string }) => Promise<void>
   clearApiKey: () => Promise<void>
+  warm: () => Promise<void>
 }

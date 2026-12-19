@@ -20,6 +20,8 @@ export type NextEditProvider = {
   cost: (completion: NextEditCompletion) => number
   /** Rough USD for a prompt cut off mid-stream; the API may still bill its input. */
   abortedCost: (userPrompt: string) => number
+  /** Opens the connection and loads credentials without spending tokens. */
+  warm: () => Promise<void>
 }
 
 // Claude Haiku 5.5 list prices per token (prompts up to 100K tokens).
@@ -74,6 +76,10 @@ export function createAnthropicNextEditProvider(apiKey: string | null): NextEdit
       c.outputTokens * OUTPUT_USD,
     // About 4 characters per token, plus the fixed system prompt.
     abortedCost: (userPrompt) =>
-      ((userPrompt.length + NEXT_EDIT_SYSTEM_PROMPT.length) / 4) * INPUT_USD
+      ((userPrompt.length + NEXT_EDIT_SYSTEM_PROMPT.length) / 4) * INPUT_USD,
+    async warm() {
+      // The Models API bills nothing; it warms TLS and the `ant` credential lookup.
+      await client.models.retrieve(NEXT_EDIT_MODEL).catch(() => undefined)
+    }
   }
 }

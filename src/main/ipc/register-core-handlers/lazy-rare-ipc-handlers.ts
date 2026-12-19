@@ -39,7 +39,8 @@ export const AI_NEXT_EDIT_IPC_CHANNELS = [
   'aiNextEdit:cancel',
   'aiNextEdit:status',
   'aiNextEdit:saveApiKey',
-  'aiNextEdit:clearApiKey'
+  'aiNextEdit:clearApiKey',
+  'aiNextEdit:warm'
 ] as const
 
 export const TS_LANGUAGE_SERVICE_IPC_CHANNELS = [

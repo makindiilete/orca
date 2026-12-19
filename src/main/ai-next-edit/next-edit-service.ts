@@ -88,7 +88,11 @@ export function createNextEditService(options: NextEditServiceOptions): NextEdit
     }
 
     const region = editableRegion(request.text, request.cursorOffset)
-    const prompt = buildNextEditUserPrompt({ ...request, region })
+    const prompt = buildNextEditUserPrompt({
+      ...request,
+      filePath: request.displayPath ?? request.filePath,
+      region
+    })
     let provider: NextEditProvider | null = null
     try {
       provider = await options.provider()

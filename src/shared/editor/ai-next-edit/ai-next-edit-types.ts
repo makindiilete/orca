@@ -22,6 +22,8 @@ export type NextEditRequest = {
   related: NextEditRelatedFile[]
   /** Same slot (one per editor) cancels the older request. */
   slot: string
+  /** Set in main: the project-relative name the model sees. */
+  displayPath?: string
 }
 
 /** A single replacement in document offsets. */
