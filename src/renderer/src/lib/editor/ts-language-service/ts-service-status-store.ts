@@ -68,6 +68,13 @@ export function getTsServiceStatus(worktreeId: string): TsServiceStatus | undefi
   return state.statuses.find((status) => status.worktreeId === worktreeId)
 }
 
+export function readyTsServiceWorktreeIds(): string[] {
+  return state.statuses
+    .filter((status) => status.state === 'ready')
+    .map((status) => status.worktreeId)
+    .sort()
+}
+
 export function onTsServiceStatusesChanged(listener: () => void): () => void {
   return subscribe(listener)
 }
