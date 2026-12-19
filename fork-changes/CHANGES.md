@@ -17,7 +17,11 @@ Each entry: what it does, why, the commits, how it was proved, and anything left
 **Details:**
 
 - One global switch (`aiNextEditEnabled`), off by default, plus a daily USD limit (`aiNextEditDailyCapUsd`, default $1) that this machine enforces.
-- Manners: it asks only at pauses (250 ms in the editor, 300 ms in main). It never asks again at a spot you dismissed until the code there changes or 2 minutes pass. After 3 dismissals in a row it stays quiet for 20 s. Typing over a guess that doesn't match hides it. Tab indents as usual when no guess is shown.
+- When it asks: at a typing pause (200 ms), and when you move the cursor to another line and stay there for 300 ms. Monaco by itself asks only after typing.
+- Speed: Haiku replies with only the changed lines (structured JSON output), not the whole region. That takes about 1–2 s from your last keystroke instead of 3–4 s, at about $0.0003 a guess. A request already sent is allowed to finish, and its answer is still shown if it fits the code you have typed since.
+- Edit history starts when the editor gets focus or the cursor moves, so your first edit is in the prompt. Before this fix it was missed, and Haiku sometimes "fixed" your edit back.
+- A leftover part of a guess is used only for the Tab right after an accept, or for a late answer, for 5 s. Before this fix, an old guess could block every new one.
+- Manners: it never asks again at a spot you dismissed until the code there changes or 2 minutes pass. After 3 dismissals in a row it stays quiet for 20 s. Typing over a guess that doesn't match hides it. Tab indents as usual when no guess is shown.
 - Tab works even when the cursor sits in leading whitespace. Monaco's own Tab rule skips that case, so a keybinding rule takes it over while a guess is visible.
 - Context: about 30 lines each side of the cursor, your last 5 edits (in any file) and outlines of up to 3 related open files. That is how follow-ups work across files: rename a method in one file, open the file that calls it, and the matching edit is suggested there. There is no automatic jump to the other file.
 - Privacy: `.env*`, keys and other secret files, and files Git ignores, are never sent, not even as related files or recent edits. Files are named by their path inside the project, so your home folder never leaves the machine.
@@ -25,6 +29,8 @@ Each entry: what it does, why, the commits, how it was proved, and anything left
 - The status item shows only while a code file is the active tab, not on diffs.
 
 **Proved:** a hidden e2e run in a seeded Nest.js project with real Haiku calls. With the cursor in the leading whitespace of an empty line in `create()`, Haiku suggested `this.users.push(user); return user;` and Tab inserted it. After Esc, triggering at the same spot again made no new request (spend unchanged at $0.0001114). The status panel and the settings group render. Without a sign-in, the status item says "Sign in needed". One round-trip test proves the hunk splitter; it fails when an offset bug is planted.
+
+A second hidden run replays the `id: string` → `number` change in a copy of `user.service.ts`. After line 7 it suggests line 17, then line 22, then line 40. Clicking line 54 suggests the `.toString()` fix on line 53, Tab applies it, and the `Number(id)` fix on line 66 shows at once. One parser test covers the reply format: nearest copy wins, misses and no-ops are skipped, and bad JSON is rejected.
 
 ![Ghost text](screenshots/ai-next-edit-ghost.png)
 ![Status panel](screenshots/ai-next-edit-status.png)

@@ -10,14 +10,32 @@ export const CURSOR = '<|cursor|>'
 
 export const NEXT_EDIT_SYSTEM_PROMPT = `You predict a developer's next edit in a code file.
 You get their recent edits (oldest first) and the current file, with the cursor at ${CURSOR}.
-The editable region is everything between ${REGION_START} and ${REGION_END}.
-Rewrite the region with the edit(s) the developer is most likely to make next:
+You may change only lines between ${REGION_START} and ${REGION_END}.
+Suggest the edit(s) the developer is most likely to make next:
 - finish the line or block they are writing at the cursor;
-- apply the follow-ups their recent edits make necessary elsewhere in the region (renamed names, new parameters used, imports added or removed, the same change on sibling code).
-Never undo or re-add what the recent edits removed or changed; build on them.
-Keep everything else byte-for-byte identical. Do not add comments, logging or refactors nobody asked for.
-If no edit is likely, return the region unchanged.
-Reply with only the rewritten region between ${REGION_START} and ${REGION_END}, without the cursor marker and with no other text.`
+- apply the follow-ups their recent edits make necessary (renamed names, changed types, new parameters used, imports, the same change on sibling code).
+Include every such follow-up inside the region, not just one.
+Never undo what the recent edits changed. No comments, logging or refactors nobody asked for.
+List the changes nearest the cursor first. For each: "old" is the exact current line(s), copied byte for byte without the cursor marker; "new" is the replacement line(s).
+If no edit is likely, return an empty list.`
+
+/** Structured output: only changed lines come back, so replies stay short and fast. */
+export const NEXT_EDIT_REPLY_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['edits'],
+  properties: {
+    edits: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['old', 'new'],
+        properties: { old: { type: 'string' }, new: { type: 'string' } }
+      }
+    }
+  }
+}
 
 const LINES_BEFORE_CURSOR = 30
 const LINES_AFTER_CURSOR = 30
@@ -100,20 +118,66 @@ export function buildNextEditUserPrompt(args: {
   return parts.join('\n\n')
 }
 
-/** The rewritten region from the model's reply, or null when the reply is malformed. */
-export function parseRewrittenRegion(reply: string): string | null {
-  const start = reply.indexOf(REGION_START)
-  if (start === -1) {
+function readReplyEdits(reply: string): { old: string; new: string }[] | null {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(reply)
+  } catch {
     return null
   }
-  const bodyStart = start + REGION_START.length
-  const end = reply.indexOf(REGION_END, bodyStart)
-  if (end === -1) {
+  if (typeof parsed !== 'object' || parsed === null || !('edits' in parsed)) {
     return null
   }
-  // The prompt puts a newline after the start marker; the region itself starts on the next line.
-  const body = reply.slice(reply[bodyStart] === '\n' ? bodyStart + 1 : bodyStart, end)
-  return body.split(CURSOR).join('')
+  const { edits } = parsed
+  if (!Array.isArray(edits)) {
+    return null
+  }
+  const out: { old: string; new: string }[] = []
+  for (const edit of edits) {
+    if (typeof edit?.old === 'string' && typeof edit?.new === 'string') {
+      out.push({ old: edit.old, new: edit.new })
+    }
+  }
+  return out
+}
+
+/**
+ * The region after applying the reply's old/new pairs, or null when the reply is malformed.
+ * Each "old" must appear in the region; when it appears more than once, the copy nearest the cursor wins.
+ */
+export function rewriteRegionFromReply(
+  reply: string,
+  regionText: string,
+  cursorInRegion: number
+): string | null {
+  const edits = readReplyEdits(reply)
+  if (edits === null) {
+    return null
+  }
+  let result = regionText
+  for (const edit of edits) {
+    const oldText = edit.old.split(CURSOR).join('')
+    const newText = edit.new.split(CURSOR).join('')
+    if (oldText.length === 0 || oldText === newText) {
+      continue
+    }
+    let best = -1
+    let bestDistance = Infinity
+    for (let at = result.indexOf(oldText); at !== -1; at = result.indexOf(oldText, at + 1)) {
+      const distance = Math.min(
+        Math.abs(at - cursorInRegion),
+        Math.abs(at + oldText.length - cursorInRegion)
+      )
+      if (distance < bestDistance) {
+        best = at
+        bestDistance = distance
+      }
+    }
+    if (best !== -1) {
+      result = result.slice(0, best) + newText + result.slice(best + oldText.length)
+    }
+  }
+  return result
 }
 
 /** Smallest single replacement turning original into rewritten, in document offsets; null if equal. */

@@ -5,13 +5,14 @@ import type {
 import {
   buildNextEditUserPrompt,
   editableRegion,
-  parseRewrittenRegion,
-  regionReplacement
+  regionReplacement,
+  rewriteRegionFromReply
 } from '../../shared/editor/ai-next-edit/next-edit-prompt'
 import type { NextEditProvider } from './next-edit-provider'
 import type { NextEditSpend } from './next-edit-spend'
 
-export const NEXT_EDIT_DEBOUNCE_MS = 300
+// The editor already waits for a typing pause; this only folds requests sent back to back.
+export const NEXT_EDIT_DEBOUNCE_MS = 50
 
 export type NextEditServiceOptions = {
   provider: () => Promise<NextEditProvider>
@@ -47,23 +48,29 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
 }
 
 export function createNextEditService(options: NextEditServiceOptions): NextEditService {
-  const inFlight = new Map<string, AbortController>()
+  // Requests still in their debounce wait (free to drop) and requests already sent (paid for).
+  const waiting = new Map<string, AbortController>()
+  const running = new Map<string, Set<AbortController>>()
   const debounceMs = options.debounceMs ?? NEXT_EDIT_DEBOUNCE_MS
 
   function cancel(slot: string): void {
-    inFlight.get(slot)?.abort()
-    inFlight.delete(slot)
+    waiting.get(slot)?.abort()
+    waiting.delete(slot)
+    running.get(slot)?.forEach((controller) => controller.abort())
+    running.delete(slot)
   }
 
   async function predict(request: NextEditRequest): Promise<NextEditResult> {
-    // A newer keystroke in the same editor makes the older guess worthless: drop it at once.
-    cancel(request.slot)
+    // A newer keystroke drops a guess not yet sent. One already sent finishes: its short reply
+    // costs little more than aborting it, and the editor can still use it.
+    waiting.get(request.slot)?.abort()
     const controller = new AbortController()
-    inFlight.set(request.slot, controller)
+    waiting.set(request.slot, controller)
     const finish = (result: NextEditResult): NextEditResult => {
-      if (inFlight.get(request.slot) === controller) {
-        inFlight.delete(request.slot)
+      if (waiting.get(request.slot) === controller) {
+        waiting.delete(request.slot)
       }
+      running.get(request.slot)?.delete(controller)
       return controller.signal.aborted ? { status: 'superseded' } : result
     }
 
@@ -74,6 +81,10 @@ export function createNextEditService(options: NextEditServiceOptions): NextEdit
     if (controller.signal.aborted) {
       return finish({ status: 'superseded' })
     }
+    waiting.delete(request.slot)
+    const sent = running.get(request.slot) ?? new Set<AbortController>()
+    sent.add(controller)
+    running.set(request.slot, sent)
     const blocked = await options.blockReason(request)
     if (blocked) {
       return finish({ status: 'blocked', reason: blocked })
@@ -106,11 +117,15 @@ export function createNextEditService(options: NextEditServiceOptions): NextEdit
         firstTokenMs: completion.firstTokenMs,
         totalMs: completion.totalMs
       }
-      const rewritten = parseRewrittenRegion(completion.text)
+      const original = request.text.slice(region.startOffset, region.endOffset)
+      const rewritten = rewriteRegionFromReply(
+        completion.text,
+        original,
+        request.cursorOffset - region.startOffset
+      )
       if (rewritten === null) {
         return finish({ status: 'none', usage })
       }
-      const original = request.text.slice(region.startOffset, region.endOffset)
       const edit = regionReplacement(original, rewritten, region.startOffset)
       return finish(edit ? { status: 'edit', edit, usage } : { status: 'none', usage })
     } catch (error) {

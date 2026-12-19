@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseRewrittenRegion, regionReplacement } from './next-edit-prompt'
+import { regionReplacement, rewriteRegionFromReply } from './next-edit-prompt'
 
 function apply(
   doc: string,
@@ -31,12 +31,27 @@ describe('next-edit reply parsing', () => {
     expect(regionReplacement('same', 'same', 0)).toBeNull()
   })
 
-  it('reads only the marked region, strips the cursor, and rejects malformed replies', () => {
-    expect(parseRewrittenRegion('<|region_start|>\nfoo<|cursor|>()\n<|region_end|>')).toBe(
-      'foo()\n'
-    )
-    expect(parseRewrittenRegion('Sure!\n<|region_start|>\na\n<|region_end|>\nDone')).toBe('a\n')
-    expect(parseRewrittenRegion('<|region_start|>\nno end')).toBeNull()
-    expect(parseRewrittenRegion('just code')).toBeNull()
+  it('applies old/new pairs nearest the cursor, skips misses, and rejects malformed replies', () => {
+    const region = 'a === id\nb()\na === id\n'
+    const reply = (edits: { old: string; new: string }[]): string => JSON.stringify({ edits })
+    // Two copies: only the one nearest the cursor (the second line onwards) changes.
+    expect(
+      rewriteRegionFromReply(reply([{ old: 'a === id', new: 'a === Number(id)' }]), region, 14)
+    ).toBe('a === id\nb()\na === Number(id)\n')
+    // The cursor marker is ignored; an "old" not in the region and a no-op change are skipped.
+    expect(
+      rewriteRegionFromReply(
+        reply([
+          { old: 'b(<|cursor|>)', new: 'b(1)' },
+          { old: 'missing', new: 'x' },
+          { old: 'a === id', new: 'a === id' }
+        ]),
+        region,
+        0
+      )
+    ).toBe('a === id\nb(1)\na === id\n')
+    expect(rewriteRegionFromReply(reply([]), region, 0)).toBe(region)
+    expect(rewriteRegionFromReply('not json', region, 0)).toBeNull()
+    expect(rewriteRegionFromReply('{"edits":"nope"}', region, 0)).toBeNull()
   })
 })

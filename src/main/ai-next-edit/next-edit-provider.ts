@@ -1,6 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { NEXT_EDIT_MODEL } from '../../shared/editor/ai-next-edit/ai-next-edit-types'
-import { NEXT_EDIT_SYSTEM_PROMPT } from '../../shared/editor/ai-next-edit/next-edit-prompt'
+import {
+  NEXT_EDIT_REPLY_SCHEMA,
+  NEXT_EDIT_SYSTEM_PROMPT
+} from '../../shared/editor/ai-next-edit/next-edit-prompt'
 
 export type NextEditCompletion = {
   text: string
@@ -39,10 +42,13 @@ export function createAnthropicNextEditProvider(apiKey: string | null): NextEdit
       let text = ''
       const stream = client.messages.stream({
         model: NEXT_EDIT_MODEL,
-        max_tokens: 2048,
+        max_tokens: 1024,
         // Speed over depth: a next-edit guess has no time to think.
         thinking: { type: 'disabled' },
-        output_config: { effort: 'low' },
+        output_config: {
+          effort: 'low',
+          format: { type: 'json_schema', schema: NEXT_EDIT_REPLY_SCHEMA }
+        },
         system: NEXT_EDIT_SYSTEM_PROMPT,
         messages: [{ role: 'user', content: userPrompt }]
       })

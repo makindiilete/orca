@@ -4,6 +4,7 @@ import { getNavigationModelContext } from '../navigation/monaco-navigation-conte
 import type { NextEditReplacement } from '../../../../../shared/editor/ai-next-edit/ai-next-edit-types'
 import { splitIntoHunks } from '../../../../../shared/editor/ai-next-edit/next-edit-hunks'
 import { createNextEditManners } from './next-edit-manners'
+import { buildQueue, locateHead, QUEUE_TTL_MS, type Queue } from './next-edit-queue'
 import { createRecentEditsTracker } from './next-edit-recent-edits'
 import { relatedOpenFiles } from './next-edit-related-files'
 import { refreshNextEditStatus, reportNextEditOutcome } from './next-edit-status-store'
@@ -19,13 +20,11 @@ type Items = Monaco.languages.InlineCompletions<Item>
 const EMPTY: Items = { items: [] }
 const COMMIT = 'editor.action.inlineSuggest.commit'
 const TRIGGER = 'editor.action.inlineSuggest.trigger'
-
+// Pause on a new line before asking, so scrolling with the arrow keys sends nothing.
+const CURSOR_PAUSE_MS = 300
 function enabled(): boolean {
   return useAppStore.getState().settings?.aiNextEditEnabled === true
 }
-
-/** The rest of one model reply, waiting for the next Tab. Offsets are kept current. */
-type Queue = { hunks: NextEditReplacement[]; oldTexts: string[] }
 
 function spot(
   model: Monaco.editor.ITextModel,
@@ -75,27 +74,44 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
   const queues = new Map<string, Queue>()
   let focused: Monaco.editor.ICodeEditor | null = null
 
+  // Why: start before the first keystroke, or the edit that matters most is never seen.
+  const trackEdits = (model: Monaco.editor.ITextModel | null): void => {
+    const context = model ? getNavigationModelContext(model.uri.toString()) : null
+    if (model && context && context.mode !== 'diff') {
+      recent.track(model, context.filePath)
+    }
+  }
+
   const takeQueued = (model: Monaco.editor.ITextModel): NextEditReplacement | null => {
-    const queue = queues.get(model.uri.toString())
-    const hunk = queue?.hunks[0]
-    if (!queue || !hunk) {
+    const key = model.uri.toString()
+    const queue = queues.get(key)
+    if (!queue) {
       return null
     }
-    const valid =
-      hunk.endOffset <= model.getValueLength() &&
-      model.getValue().slice(hunk.startOffset, hunk.endOffset) === queue.oldTexts[0]
-    if (valid) {
-      return hunk
+    if (Date.now() > queue.until) {
+      queues.delete(key)
+      return null
     }
-    // The user changed that spot; the rest of the reply no longer lines up.
-    queues.delete(model.uri.toString())
-    return null
+    const delta = locateHead(model.getValue(), queue)
+    if (delta === null) {
+      // The user changed that spot; the rest of the reply no longer lines up.
+      queues.delete(key)
+      return null
+    }
+    if (delta !== 0) {
+      queue.hunks = queue.hunks.map((h) => ({
+        ...h,
+        startOffset: h.startOffset + delta,
+        endOffset: h.endOffset + delta
+      }))
+    }
+    return queue.hunks[0] ?? null
   }
 
   const provider: Monaco.languages.InlineCompletionsProvider<Items> = {
     displayName: 'AI next edit',
     // Ask only once typing pauses.
-    debounceDelayMs: 250,
+    debounceDelayMs: 200,
     async provideInlineCompletions(model, position, _context, token) {
       if (!enabled()) {
         return EMPTY
@@ -104,7 +120,7 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
       if (!context || context.mode === 'diff') {
         return EMPTY
       }
-      recent.track(model, context.filePath)
+      trackEdits(model)
       const queued = takeQueued(model)
       if (queued) {
         return { items: [toItem(model, position, queued, monaco)], enableForwardStability: true }
@@ -131,24 +147,33 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
         slot: model.uri.toString()
       })
       reportNextEditOutcome(result)
-      if (result.status !== 'edit' || token.isCancellationRequested) {
+      if (result.status !== 'edit' || model.isDisposed()) {
         return EMPTY
       }
-      if (model.getVersionId() !== version) {
-        return EMPTY
-      }
-      const cursor = model.getOffsetAt(position)
       const hunks = splitIntoHunks(text, result.edit)
-      // Start at the first change at or after the cursor, then the earlier ones.
-      const firstIndex = Math.max(
-        0,
-        hunks.findIndex((h) => h.endOffset >= cursor)
-      )
-      const ordered = [...hunks.slice(firstIndex), ...hunks.slice(0, firstIndex)]
-      queues.set(model.uri.toString(), {
-        hunks: ordered,
-        oldTexts: ordered.map((h) => text.slice(h.startOffset, h.endOffset))
+      // Start at the change nearest the cursor line, then go on down the file and wrap.
+      const lineGap = (h: NextEditReplacement): number => {
+        const first = model.getPositionAt(h.startOffset).lineNumber
+        const last = model.getPositionAt(h.endOffset).lineNumber
+        return position.lineNumber < first
+          ? first - position.lineNumber
+          : Math.max(0, position.lineNumber - last)
+      }
+      let firstIndex = 0
+      hunks.forEach((h, i) => {
+        if (lineGap(h) < lineGap(hunks[firstIndex])) {
+          firstIndex = i
+        }
       })
+      const ordered = [...hunks.slice(firstIndex), ...hunks.slice(0, firstIndex)]
+      queues.set(model.uri.toString(), buildQueue(text, ordered))
+      if (token.isCancellationRequested || model.getVersionId() !== version) {
+        // Typing moved on while it was out; keep the paid reply and show it if it still fits.
+        if (focused?.getModel() === model && takeQueued(model)) {
+          setTimeout(() => focused?.trigger('ai-next-edit', TRIGGER, {}), 0)
+        }
+        return EMPTY
+      }
       return { items: [toItem(model, position, ordered[0], monaco)], enableForwardStability: true }
     },
     handleEndOfLifetime(_completions, item, reason) {
@@ -160,7 +185,8 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
           return
         }
         queue.hunks.shift()
-        queue.oldTexts.shift()
+        queue.anchors.shift()
+        queue.leads.shift()
         const delta = done.text.length - (done.endOffset - done.startOffset)
         queue.hunks = queue.hunks.map((h) =>
           h.startOffset >= done.endOffset
@@ -171,6 +197,7 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
           queues.delete(item.modelKey)
           return
         }
+        queue.until = Date.now() + QUEUE_TTL_MS
         // Show the next change of the same reply straight away.
         setTimeout(() => focused?.trigger('ai-next-edit', TRIGGER, {}), 0)
         return
@@ -189,15 +216,55 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
 
   const editorSubs: Monaco.IDisposable[] = []
   const track = (editor: Monaco.editor.ICodeEditor): void => {
+    let lastLine = editor.getPosition()?.lineNumber ?? 0
+    let pause: ReturnType<typeof setTimeout> | null = null
     editorSubs.push(
+      // Why: Monaco asks only after typing; moving to another line should ask too, like Cursor.
+      editor.onDidChangeCursorPosition((event) => {
+        if (enabled()) {
+          trackEdits(editor.getModel())
+        }
+        const line = event.position.lineNumber
+        if (line === lastLine) {
+          return
+        }
+        lastLine = line
+        if (pause) {
+          clearTimeout(pause)
+        }
+        if (!enabled() || event.reason !== monaco.editor.CursorChangeReason.Explicit) {
+          return
+        }
+        pause = setTimeout(() => {
+          pause = null
+          const selection = editor.getSelection()
+          if (
+            editor.hasTextFocus() &&
+            selection?.isEmpty() &&
+            editor.getPosition()?.lineNumber === line
+          ) {
+            editor.trigger('ai-next-edit', TRIGGER, {})
+          }
+        }, CURSOR_PAUSE_MS)
+      }),
       editor.onDidFocusEditorText(() => {
         focused = editor
         if (enabled()) {
+          trackEdits(editor.getModel())
           void window.api.aiNextEdit.warm()
           void refreshNextEditStatus()
         }
       }),
+      editor.onDidChangeModel(() => {
+        lastLine = editor.getPosition()?.lineNumber ?? 0
+        if (enabled() && editor.hasTextFocus()) {
+          trackEdits(editor.getModel())
+        }
+      }),
       editor.onDidDispose(() => {
+        if (pause) {
+          clearTimeout(pause)
+        }
         if (focused === editor) {
           focused = null
         }
