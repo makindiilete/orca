@@ -21,6 +21,7 @@ import { DiffShowWhitespaceSetting } from './DiffShowWhitespaceSetting'
 import { EditorWordWrapSetting } from './EditorWordWrapSetting'
 import { EditorKeybindingsSetting } from './EditorKeybindingsSetting'
 import { EditorJsonSchemasSetting } from './EditorJsonSchemasSetting'
+import { AiNextEditSetting } from './AiNextEditSetting'
 import { EditorFontFamilySetting } from './EditorFontFamilySetting'
 import { EditorFormatOnSaveSetting } from './EditorFormatOnSaveSetting'
 import { EditorInsertFinalNewlineSetting } from './EditorInsertFinalNewlineSetting'
@@ -397,6 +398,7 @@ export function GeneralEditorSettingsSection({
           />
         </SearchableSetting>
       </SettingsGroup>
+      <AiNextEditSetting settings={settings} updateSettings={updateSettings} />
     </div>
   )
 }

@@ -893,6 +893,26 @@
       "search": {
         "family": "familia",
         "horizontalScroll": "desplazamiento horizontal"
+      },
+      "aiNextEdit": {
+        "group": "Siguiente edición con IA",
+        "enable": "Sugerir próximas ediciones",
+        "enableDescription": "Claude Haiku adivina tu próxima edición y la muestra en gris. Tab acepta, Esc descarta. El código cerca del cursor se envía a Anthropic; los archivos secretos e ignorados por Git nunca.",
+        "cap": "Límite de gasto diario",
+        "capDescription": "Las sugerencias se detienen el resto del día cuando este equipo lo alcanza.",
+        "spentToday": "Gastado hoy",
+        "key": "Clave de API de Anthropic",
+        "keySaved": "Clave guardada, cifrada",
+        "keyDefault": "Usando la sesión de ant",
+        "keyDescription": "Opcional. Sin una clave guardada, Orca usa ANTHROPIC_API_KEY o tu sesión de `ant auth login`.",
+        "saveKey": "Guardar",
+        "clearKey": "Quitar",
+        "searchDescription": "Sugiere tu próxima edición con Claude Haiku, con un límite de gasto diario.",
+        "keywordAi": "ia",
+        "keywordTab": "tab",
+        "keywordKey": "clave api",
+        "keywordLimit": "límite",
+        "saveFailed": "No se pudo guardar la clave."
       }
     },
     "editorFormatOnSave": {
@@ -27502,6 +27522,22 @@
       "turnOnAnyway": "Activar de todos modos",
       "statusAriaLabel": "Servidor de lenguaje TypeScript: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Desactivado",
+      "statusCapped": "Límite alcanzado",
+      "statusNoCredentials": "Falta iniciar sesión",
+      "statusError": "Error",
+      "descOff": "La siguiente edición con IA está desactivada. Haz clic para activarla.",
+      "descOn": "Sugiere tu próxima edición con Claude Haiku. Tab acepta. Gastado hoy: {{spent}} de {{cap}}.",
+      "descCapped": "Se alcanzó el límite diario de {{cap}}. Las sugerencias vuelven mañana, o sube el límite en Ajustes.",
+      "descNoCredentials": "No se encontró sesión de Anthropic. Ejecuta `ant auth login` o añade una clave en Ajustes.",
+      "descError": "La última solicitud falló. Orca lo volverá a intentar.",
+      "short": "IA",
+      "ariaLabel": "Siguiente edición con IA: {{label}}",
+      "title": "Siguiente edición con IA",
+      "spentToday": "Gastado hoy",
+      "openSettings": "Límite y clave…"
     }
   },
   "accounts": {

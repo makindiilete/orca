@@ -9,6 +9,7 @@ import { getInsertFinalNewlineSearchEntry } from './EditorInsertFinalNewlineSett
 import { getEndOfLineSearchEntry } from './EditorEndOfLineSetting'
 import { getEditorKeybindingsSearchEntry } from './EditorKeybindingsSetting'
 import { getJsonSchemasSearchEntry } from './EditorJsonSchemasSetting'
+import { getAiNextEditSearchEntry } from './AiNextEditSetting'
 import { getDiffEncodingSearchEntries } from './DiffFileEncodingSettings'
 
 export const getGeneralEditorSearchDescriptors = createLocalizedCatalog(() => [
@@ -148,6 +149,7 @@ export const getGeneralEditorSearchDescriptors = createLocalizedCatalog(() => [
     ]
   }),
   generalSetting(GENERAL_SETTING_ANCHORS.jsonSchemas, getJsonSchemasSearchEntry()),
+  generalSetting(GENERAL_SETTING_ANCHORS.aiNextEdit, getAiNextEditSearchEntry()),
   generalSetting(GENERAL_SETTING_ANCHORS.inlineBlame, {
     title: translate('settings.general.inlineBlameTitle', 'Inline Git blame'),
     description: translate(

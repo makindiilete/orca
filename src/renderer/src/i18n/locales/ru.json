@@ -1220,6 +1220,22 @@
       "turnOnAnyway": "Всё равно включить",
       "statusAriaLabel": "Языковой сервер TypeScript: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Выкл.",
+      "statusCapped": "Лимит исчерпан",
+      "statusNoCredentials": "Нужен вход",
+      "statusError": "Ошибка",
+      "descOff": "ИИ-подсказки правок выключены. Нажмите, чтобы включить.",
+      "descOn": "Claude Haiku подсказывает следующую правку. Tab принимает. Сегодня потрачено {{spent}} из {{cap}}.",
+      "descCapped": "Дневной лимит {{cap}} исчерпан. Подсказки вернутся завтра, или увеличьте лимит в настройках.",
+      "descNoCredentials": "Вход в Anthropic не найден. Выполните `ant auth login` или добавьте ключ в настройках.",
+      "descError": "Последний запрос не удался. Orca повторит попытку.",
+      "short": "ИИ",
+      "ariaLabel": "ИИ-подсказки правок: {{label}}",
+      "title": "ИИ-подсказки правок",
+      "spentToday": "Потрачено сегодня",
+      "openSettings": "Лимит и ключ…"
     }
   },
   "githubChecks": {
@@ -2095,6 +2111,26 @@
       "search": {
         "family": "семейство",
         "horizontalScroll": "горизонтальная прокрутка"
+      },
+      "aiNextEdit": {
+        "group": "ИИ-подсказки правок",
+        "enable": "Предлагать следующие правки",
+        "enableDescription": "Claude Haiku угадывает вашу следующую правку и показывает её серым. Tab принимает, Esc отклоняет. Код рядом с курсором отправляется в Anthropic; секретные и игнорируемые Git файлы — никогда.",
+        "cap": "Дневной лимит расходов",
+        "capDescription": "Подсказки останавливаются до конца дня, когда этот компьютер его достигнет.",
+        "spentToday": "Потрачено сегодня",
+        "key": "API-ключ Anthropic",
+        "keySaved": "Сохранённый ключ, зашифрован",
+        "keyDefault": "Используется вход ant",
+        "keyDescription": "Необязательно. Без сохранённого ключа Orca использует ANTHROPIC_API_KEY или вход через `ant auth login`.",
+        "saveKey": "Сохранить",
+        "clearKey": "Удалить",
+        "searchDescription": "Подсказывает следующую правку с помощью Claude Haiku, с дневным лимитом расходов.",
+        "keywordAi": "ии",
+        "keywordTab": "tab",
+        "keywordKey": "api-ключ",
+        "keywordLimit": "лимит",
+        "saveFailed": "Не удалось сохранить ключ."
       }
     },
     "editorFormatOnSave": {

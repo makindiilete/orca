@@ -1120,6 +1120,22 @@
       "turnOnAnyway": "Trotzdem einschalten",
       "statusAriaLabel": "TypeScript-Sprachserver: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Aus",
+      "statusCapped": "Limit erreicht",
+      "statusNoCredentials": "Anmeldung nötig",
+      "statusError": "Fehler",
+      "descOff": "KI-Vorschläge sind aus. Klicken zum Einschalten.",
+      "descOn": "Schlägt deine nächste Änderung mit Claude Haiku vor. Tab übernimmt. Heute {{spent}} von {{cap}} ausgegeben.",
+      "descCapped": "Das Tageslimit von {{cap}} ist erreicht. Vorschläge gehen morgen weiter, oder erhöhe das Limit in den Einstellungen.",
+      "descNoCredentials": "Keine Anthropic-Anmeldung gefunden. Führe `ant auth login` aus oder füge in den Einstellungen einen Schlüssel hinzu.",
+      "descError": "Die letzte Anfrage ist fehlgeschlagen. Orca versucht es erneut.",
+      "short": "KI",
+      "ariaLabel": "KI-Vorschläge: {{label}}",
+      "title": "KI-Vorschläge",
+      "spentToday": "Heute ausgegeben",
+      "openSettings": "Limit- und Schlüsseleinstellungen…"
     }
   },
   "githubChecks": {
@@ -2134,6 +2150,26 @@
       "search": {
         "family": "Schriftfamilie",
         "horizontalScroll": "horizontales Scrollen"
+      },
+      "aiNextEdit": {
+        "group": "KI-Vorschläge",
+        "enable": "Nächste Änderungen vorschlagen",
+        "enableDescription": "Claude Haiku errät deine nächste Änderung und zeigt sie grau an. Tab übernimmt, Esc verwirft. Der Code um deinen Cursor wird an Anthropic gesendet; geheime und von Git ignorierte Dateien nie.",
+        "cap": "Tägliches Ausgabenlimit",
+        "capDescription": "Vorschläge stoppen für den Rest des Tages, sobald dieser Computer es erreicht.",
+        "spentToday": "Heute ausgegeben",
+        "key": "Anthropic-API-Schlüssel",
+        "keySaved": "Gespeicherter Schlüssel, verschlüsselt",
+        "keyDefault": "Nutzt ant-Anmeldung",
+        "keyDescription": "Optional. Ohne gespeicherten Schlüssel nutzt Orca ANTHROPIC_API_KEY oder deine `ant auth login`-Anmeldung.",
+        "saveKey": "Speichern",
+        "clearKey": "Entfernen",
+        "searchDescription": "Schlage deine nächste Änderung mit Claude Haiku vor, mit täglichem Ausgabenlimit.",
+        "keywordAi": "ki",
+        "keywordTab": "tab",
+        "keywordKey": "api-schlüssel",
+        "keywordLimit": "limit",
+        "saveFailed": "Der Schlüssel konnte nicht gespeichert werden."
       }
     },
     "editorFormatOnSave": {

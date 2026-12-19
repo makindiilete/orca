@@ -1112,6 +1112,22 @@
       "turnOnAnyway": "仍然開啟",
       "statusAriaLabel": "TypeScript 語言伺服器：{{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "關閉",
+      "statusCapped": "已達上限",
+      "statusNoCredentials": "需要登入",
+      "statusError": "錯誤",
+      "descOff": "AI 下一處編輯已關閉。點擊開啟。",
+      "descOn": "用 Claude Haiku 建議你的下一處編輯。按 Tab 接受。今日已用 {{spent}} / {{cap}}。",
+      "descCapped": "已達到今日上限 {{cap}}。建議將於明天恢復，也可在設定中提高上限。",
+      "descNoCredentials": "找不到 Anthropic 登入。請執行 `ant auth login` 或在設定中新增金鑰。",
+      "descError": "上一次請求失敗。Orca 將重試。",
+      "short": "AI",
+      "ariaLabel": "AI 下一處編輯：{{label}}",
+      "title": "AI 下一處編輯",
+      "spentToday": "今日已用",
+      "openSettings": "上限與金鑰設定…"
     }
   },
   "githubChecks": {
@@ -1969,6 +1985,26 @@
       "search": {
         "family": "字型家族",
         "horizontalScroll": "水平捲動"
+      },
+      "aiNextEdit": {
+        "group": "AI 下一處編輯",
+        "enable": "建議下一處編輯",
+        "enableDescription": "Claude Haiku 會猜測你的下一處編輯並以灰色顯示。Tab 接受，Esc 忽略。游標附近的程式碼會傳送給 Anthropic；機密檔案和被 Git 忽略的檔案絕不會傳送。",
+        "cap": "每日花費上限",
+        "capDescription": "這台電腦達到上限後，當天剩餘時間將停止建議。",
+        "spentToday": "今日已用",
+        "key": "Anthropic API 金鑰",
+        "keySaved": "已儲存的金鑰（已加密）",
+        "keyDefault": "正在使用 ant 登入",
+        "keyDescription": "選用。沒有儲存的金鑰時，Orca 使用 ANTHROPIC_API_KEY 或你的 `ant auth login` 登入。",
+        "saveKey": "儲存",
+        "clearKey": "移除",
+        "searchDescription": "用 Claude Haiku 建議你的下一處編輯，並設有每日花費上限。",
+        "keywordAi": "ai",
+        "keywordTab": "tab",
+        "keywordKey": "api 金鑰",
+        "keywordLimit": "上限",
+        "saveFailed": "無法儲存金鑰。"
       }
     },
     "editorFormatOnSave": {

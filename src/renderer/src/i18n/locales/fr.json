@@ -1546,6 +1546,26 @@
       "search": {
         "family": "famille",
         "horizontalScroll": "défilement horizontal"
+      },
+      "aiNextEdit": {
+        "group": "Prochaine modification IA",
+        "enable": "Suggérer les prochaines modifications",
+        "enableDescription": "Claude Haiku devine votre prochaine modification et l'affiche en gris. Tab accepte, Échap ignore. Le code autour du curseur est envoyé à Anthropic ; jamais les fichiers secrets ou ignorés par Git.",
+        "cap": "Limite de dépense quotidienne",
+        "capDescription": "Les suggestions s'arrêtent pour le reste de la journée une fois que cet ordinateur l'atteint.",
+        "spentToday": "Dépensé aujourd'hui",
+        "key": "Clé API Anthropic",
+        "keySaved": "Clé enregistrée, chiffrée",
+        "keyDefault": "Utilise la connexion ant",
+        "keyDescription": "Facultatif. Sans clé enregistrée, Orca utilise ANTHROPIC_API_KEY ou votre connexion `ant auth login`.",
+        "saveKey": "Enregistrer",
+        "clearKey": "Supprimer",
+        "searchDescription": "Suggère votre prochaine modification avec Claude Haiku, avec une limite de dépense quotidienne.",
+        "keywordAi": "ia",
+        "keywordTab": "tab",
+        "keywordKey": "clé api",
+        "keywordLimit": "limite",
+        "saveFailed": "Impossible d'enregistrer la clé."
       }
     },
     "editorFormatOnSave": {
@@ -27752,6 +27772,22 @@
       "turnOnAnyway": "Activer quand même",
       "statusAriaLabel": "Serveur de langage TypeScript : {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Désactivé",
+      "statusCapped": "Limite atteinte",
+      "statusNoCredentials": "Connexion requise",
+      "statusError": "Erreur",
+      "descOff": "La prochaine modification IA est désactivée. Cliquez pour l'activer.",
+      "descOn": "Suggère votre prochaine modification avec Claude Haiku. Tab accepte. Dépensé aujourd'hui : {{spent}} sur {{cap}}.",
+      "descCapped": "La limite quotidienne de {{cap}} est atteinte. Les suggestions reprennent demain, ou augmentez la limite dans les Réglages.",
+      "descNoCredentials": "Aucune connexion Anthropic trouvée. Lancez `ant auth login` ou ajoutez une clé dans les Réglages.",
+      "descError": "La dernière requête a échoué. Orca va réessayer.",
+      "short": "IA",
+      "ariaLabel": "Prochaine modification IA : {{label}}",
+      "title": "Prochaine modification IA",
+      "spentToday": "Dépensé aujourd'hui",
+      "openSettings": "Limite et clé…"
     }
   },
   "checksPanel": {

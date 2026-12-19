@@ -1135,6 +1135,22 @@
       "turnOnAnyway": "Turn on anyway",
       "statusAriaLabel": "TypeScript language server: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Off",
+      "statusCapped": "Limit reached",
+      "statusNoCredentials": "Sign in needed",
+      "statusError": "Error",
+      "descOff": "AI next edit is off. Click to turn it on.",
+      "descOn": "Suggests your next edit with Claude Haiku. Tab accepts. Spent {{spent}} of {{cap}} today.",
+      "descCapped": "Today's {{cap}} limit is reached. Suggestions resume tomorrow, or raise the limit in Settings.",
+      "descNoCredentials": "No Anthropic sign-in found. Run `ant auth login` or add a key in Settings.",
+      "descError": "The last request failed. Orca will retry.",
+      "short": "AI",
+      "ariaLabel": "AI next edit: {{label}}",
+      "title": "AI next edit",
+      "spentToday": "Spent today",
+      "openSettings": "Limit and key settings…"
     }
   },
   "githubChecks": {
@@ -2120,6 +2136,26 @@
       "search": {
         "family": "family",
         "horizontalScroll": "horizontal scroll"
+      },
+      "aiNextEdit": {
+        "group": "AI next edit",
+        "enable": "Suggest next edits",
+        "enableDescription": "Claude Haiku guesses your next edit and shows it in gray. Tab accepts, Esc dismisses. The code around your cursor is sent to Anthropic; secret and Git-ignored files never are.",
+        "cap": "Daily spending limit",
+        "capDescription": "Suggestions stop for the rest of the day once this computer reaches it.",
+        "spentToday": "Spent today",
+        "key": "Anthropic API key",
+        "keySaved": "Saved key, encrypted",
+        "keyDefault": "Using ant sign-in",
+        "keyDescription": "Optional. Without a saved key, Orca uses ANTHROPIC_API_KEY or your `ant auth login` sign-in.",
+        "saveKey": "Save",
+        "clearKey": "Remove",
+        "searchDescription": "Suggest your next edit with Claude Haiku, with a daily spending limit.",
+        "keywordAi": "ai",
+        "keywordTab": "tab",
+        "keywordKey": "api key",
+        "keywordLimit": "limit",
+        "saveFailed": "Could not save the key."
       }
     },
     "bots": {

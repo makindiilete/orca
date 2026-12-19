@@ -582,6 +582,22 @@
       "turnOnAnyway": "Ativar mesmo assim",
       "statusAriaLabel": "Servidor de linguagem TypeScript: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Desligado",
+      "statusCapped": "Limite atingido",
+      "statusNoCredentials": "Login necessário",
+      "statusError": "Erro",
+      "descOff": "A próxima edição com IA está desligada. Clique para ligar.",
+      "descOn": "Sugere sua próxima edição com Claude Haiku. Tab aceita. Gasto hoje: {{spent}} de {{cap}}.",
+      "descCapped": "O limite diário de {{cap}} foi atingido. As sugestões voltam amanhã, ou aumente o limite nas Configurações.",
+      "descNoCredentials": "Nenhum login da Anthropic encontrado. Execute `ant auth login` ou adicione uma chave nas Configurações.",
+      "descError": "A última solicitação falhou. O Orca tentará novamente.",
+      "short": "IA",
+      "ariaLabel": "Próxima edição com IA: {{label}}",
+      "title": "Próxima edição com IA",
+      "spentToday": "Gasto hoje",
+      "openSettings": "Limite e chave…"
     }
   },
   "notifications": {
@@ -3035,6 +3051,26 @@
       "search": {
         "family": "família",
         "horizontalScroll": "rolagem horizontal"
+      },
+      "aiNextEdit": {
+        "group": "Próxima edição com IA",
+        "enable": "Sugerir próximas edições",
+        "enableDescription": "O Claude Haiku adivinha sua próxima edição e a mostra em cinza. Tab aceita, Esc dispensa. O código perto do cursor é enviado à Anthropic; arquivos secretos e ignorados pelo Git nunca são.",
+        "cap": "Limite de gasto diário",
+        "capDescription": "As sugestões param pelo resto do dia quando este computador o atinge.",
+        "spentToday": "Gasto hoje",
+        "key": "Chave de API da Anthropic",
+        "keySaved": "Chave salva, criptografada",
+        "keyDefault": "Usando o login do ant",
+        "keyDescription": "Opcional. Sem uma chave salva, o Orca usa ANTHROPIC_API_KEY ou seu login do `ant auth login`.",
+        "saveKey": "Salvar",
+        "clearKey": "Remover",
+        "searchDescription": "Sugere sua próxima edição com Claude Haiku, com um limite de gasto diário.",
+        "keywordAi": "ia",
+        "keywordTab": "tab",
+        "keywordKey": "chave de api",
+        "keywordLimit": "limite",
+        "saveFailed": "Não foi possível salvar a chave."
       }
     },
     "editorFormatOnSave": {

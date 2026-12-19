@@ -1121,6 +1121,22 @@
       "turnOnAnyway": "Yine de aç",
       "statusAriaLabel": "TypeScript dil sunucusu: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "Kapalı",
+      "statusCapped": "Limite ulaşıldı",
+      "statusNoCredentials": "Giriş gerekli",
+      "statusError": "Hata",
+      "descOff": "Yapay zekâ sonraki düzenleme kapalı. Açmak için tıklayın.",
+      "descOn": "Claude Haiku ile sonraki düzenlemenizi önerir. Tab kabul eder. Bugün {{cap}} içinden {{spent}} harcandı.",
+      "descCapped": "Bugünkü {{cap}} limitine ulaşıldı. Öneriler yarın devam eder ya da Ayarlar'dan limiti artırın.",
+      "descNoCredentials": "Anthropic girişi bulunamadı. `ant auth login` çalıştırın veya Ayarlar'dan bir anahtar ekleyin.",
+      "descError": "Son istek başarısız oldu. Orca yeniden deneyecek.",
+      "short": "YZ",
+      "ariaLabel": "Yapay zekâ sonraki düzenleme: {{label}}",
+      "title": "Yapay zekâ sonraki düzenleme",
+      "spentToday": "Bugün harcanan",
+      "openSettings": "Limit ve anahtar ayarları…"
     }
   },
   "githubChecks": {
@@ -1970,6 +1986,26 @@
       "search": {
         "family": "yazı tipi ailesi",
         "horizontalScroll": "yatay kaydırma"
+      },
+      "aiNextEdit": {
+        "group": "Yapay zekâ sonraki düzenleme",
+        "enable": "Sonraki düzenlemeleri öner",
+        "enableDescription": "Claude Haiku sonraki düzenlemenizi tahmin eder ve gri gösterir. Tab kabul eder, Esc kapatır. İmlecin çevresindeki kod Anthropic'e gönderilir; gizli dosyalar ve Git'in yok saydığı dosyalar asla gönderilmez.",
+        "cap": "Günlük harcama limiti",
+        "capDescription": "Bu bilgisayar limite ulaşınca öneriler günün geri kalanında durur.",
+        "spentToday": "Bugün harcanan",
+        "key": "Anthropic API anahtarı",
+        "keySaved": "Kayıtlı anahtar, şifreli",
+        "keyDefault": "ant girişi kullanılıyor",
+        "keyDescription": "İsteğe bağlı. Kayıtlı anahtar yoksa Orca ANTHROPIC_API_KEY'i veya `ant auth login` girişinizi kullanır.",
+        "saveKey": "Kaydet",
+        "clearKey": "Kaldır",
+        "searchDescription": "Günlük harcama limitiyle Claude Haiku kullanarak sonraki düzenlemenizi önerir.",
+        "keywordAi": "yz",
+        "keywordTab": "tab",
+        "keywordKey": "api anahtarı",
+        "keywordLimit": "limit",
+        "saveFailed": "Anahtar kaydedilemedi."
       }
     },
     "editorFormatOnSave": {

@@ -19,6 +19,7 @@ import { attachSidewaysWheel } from '../tab-bar/strip/tab-strip-scroll-metrics'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { GitBlameStatusSegment } from './GitBlameStatusSegment'
 import { TypeScriptServiceStatusSegment } from './TypeScriptServiceStatusSegment'
+import { AiNextEditStatusSegment } from './AiNextEditStatusSegment'
 import { TsServiceEnableDialog } from '../editor/ts-language-service/TsServiceEnableDialog'
 
 const PetStatusSegment = lazyWithPreload(() =>
@@ -124,6 +125,7 @@ export function StatusBarSurface({
           ) : null}
           {showGitBlame ? <GitBlameStatusSegment /> : null}
           <TypeScriptServiceStatusSegment />
+          <AiNextEditStatusSegment />
           {petEnabled ? <PetStatusSegment.WithFallback fallback={null} /> : null}
           {showResourceUsage ? <ResourceUsageStatusSegment.WithFallback fallback={null} /> : null}
           {showPorts ? <PortsStatusSegment.WithFallback fallback={null} /> : null}

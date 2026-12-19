@@ -1041,6 +1041,26 @@
       "search": {
         "family": "フォントファミリー",
         "horizontalScroll": "水平スクロール"
+      },
+      "aiNextEdit": {
+        "group": "AI 次の編集",
+        "enable": "次の編集を提案",
+        "enableDescription": "Claude Haiku が次の編集を予測し、グレーで表示します。Tab で確定、Esc で閉じます。カーソル周辺のコードは Anthropic に送信されますが、機密ファイルや Git で無視されたファイルは送信されません。",
+        "cap": "1 日の使用上限",
+        "capDescription": "このコンピューターが上限に達すると、その日の残りは提案が止まります。",
+        "spentToday": "本日の使用額",
+        "key": "Anthropic API キー",
+        "keySaved": "保存済みのキー（暗号化）",
+        "keyDefault": "ant のサインインを使用",
+        "keyDescription": "任意。キーを保存しない場合、Orca は ANTHROPIC_API_KEY または `ant auth login` のサインインを使います。",
+        "saveKey": "保存",
+        "clearKey": "削除",
+        "searchDescription": "Claude Haiku で次の編集を提案します。1 日の使用上限つき。",
+        "keywordAi": "ai",
+        "keywordTab": "タブ",
+        "keywordKey": "api キー",
+        "keywordLimit": "上限",
+        "saveFailed": "キーを保存できませんでした。"
       }
     },
     "windowMaterial": {
@@ -27043,6 +27063,22 @@
       "turnOnAnyway": "このままオンにする",
       "statusAriaLabel": "TypeScript 言語サーバー: {{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "オフ",
+      "statusCapped": "上限に到達",
+      "statusNoCredentials": "サインインが必要",
+      "statusError": "エラー",
+      "descOff": "AI 次の編集はオフです。クリックでオンにします。",
+      "descOn": "Claude Haiku が次の編集を提案します。Tab で確定。本日 {{cap}} 中 {{spent}} を使用。",
+      "descCapped": "本日の上限 {{cap}} に達しました。提案は明日再開します。設定で上限を上げることもできます。",
+      "descNoCredentials": "Anthropic のサインインが見つかりません。`ant auth login` を実行するか、設定でキーを追加してください。",
+      "descError": "前回のリクエストが失敗しました。Orca が再試行します。",
+      "short": "AI",
+      "ariaLabel": "AI 次の編集: {{label}}",
+      "title": "AI 次の編集",
+      "spentToday": "本日の使用額",
+      "openSettings": "上限とキーの設定…"
     }
   },
   "featureTips": {

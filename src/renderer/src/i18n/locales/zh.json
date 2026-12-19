@@ -884,6 +884,26 @@
       "search": {
         "family": "字体族",
         "horizontalScroll": "水平滚动"
+      },
+      "aiNextEdit": {
+        "group": "AI 下一处编辑",
+        "enable": "建议下一处编辑",
+        "enableDescription": "Claude Haiku 会猜测你的下一处编辑并以灰色显示。Tab 接受，Esc 忽略。光标附近的代码会发送给 Anthropic；机密文件和被 Git 忽略的文件绝不会发送。",
+        "cap": "每日花费上限",
+        "capDescription": "这台电脑达到上限后，当天剩余时间将停止建议。",
+        "spentToday": "今日已用",
+        "key": "Anthropic API 密钥",
+        "keySaved": "已保存的密钥（已加密）",
+        "keyDefault": "正在使用 ant 登录",
+        "keyDescription": "可选。没有保存的密钥时，Orca 使用 ANTHROPIC_API_KEY 或你的 `ant auth login` 登录。",
+        "saveKey": "保存",
+        "clearKey": "移除",
+        "searchDescription": "用 Claude Haiku 建议你的下一处编辑，并设有每日花费上限。",
+        "keywordAi": "ai",
+        "keywordTab": "tab",
+        "keywordKey": "api 密钥",
+        "keywordLimit": "上限",
+        "saveFailed": "无法保存密钥。"
       }
     },
     "editorFormatOnSave": {
@@ -27043,6 +27063,22 @@
       "turnOnAnyway": "仍然开启",
       "statusAriaLabel": "TypeScript 语言服务器：{{label}}",
       "short": "TS"
+    },
+    "aiNextEdit": {
+      "statusOff": "关闭",
+      "statusCapped": "已达上限",
+      "statusNoCredentials": "需要登录",
+      "statusError": "错误",
+      "descOff": "AI 下一处编辑已关闭。点击开启。",
+      "descOn": "用 Claude Haiku 建议你的下一处编辑。按 Tab 接受。今日已用 {{spent}} / {{cap}}。",
+      "descCapped": "已达到今日上限 {{cap}}。建议将于明天恢复，也可在设置中提高上限。",
+      "descNoCredentials": "未找到 Anthropic 登录。请运行 `ant auth login` 或在设置中添加密钥。",
+      "descError": "上一次请求失败。Orca 将重试。",
+      "short": "AI",
+      "ariaLabel": "AI 下一处编辑：{{label}}",
+      "title": "AI 下一处编辑",
+      "spentToday": "今日已用",
+      "openSettings": "上限与密钥设置…"
     }
   },
   "featureTips": {
