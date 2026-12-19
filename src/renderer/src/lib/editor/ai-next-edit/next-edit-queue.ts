@@ -6,8 +6,8 @@ const ANCHOR_LEAD_MAX = 40
 export const QUEUE_TTL_MS = 5_000
 
 /**
- * The rest of one model reply, waiting for the next Tab. Each hunk keeps its old text plus the
- * start of its line before it, so it can be found again after edits elsewhere move it.
+ * The rest of one model reply, waiting for the next Tab. Each hunk keeps its old text, the rest of its line,
+ * plus the start of its line before it, so it can be found again after edits elsewhere move it.
  */
 export type Queue = {
   hunks: NextEditReplacement[]
@@ -22,7 +22,13 @@ export function buildQueue(text: string, hunks: NextEditReplacement[]): Queue {
   for (const hunk of hunks) {
     const lineStart = text.lastIndexOf('\n', hunk.startOffset - 1) + 1
     const from = Math.max(lineStart, hunk.startOffset - ANCHOR_LEAD_MAX)
-    anchors.push(text.slice(from, hunk.endOffset))
+    // Why: the rest of the line too, so text typed after the replaced part makes the guess stale.
+    const lineEnd = text.indexOf('\n', hunk.endOffset)
+    const to = Math.min(
+      lineEnd === -1 ? text.length : lineEnd + 1,
+      hunk.endOffset + ANCHOR_LEAD_MAX
+    )
+    anchors.push(text.slice(from, to))
     leads.push(hunk.startOffset - from)
   }
   return { hunks, anchors, leads, until: Date.now() + QUEUE_TTL_MS }
