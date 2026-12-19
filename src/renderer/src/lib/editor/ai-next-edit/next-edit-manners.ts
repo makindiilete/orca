@@ -32,7 +32,10 @@ export function createNextEditManners(now: () => number = Date.now): NextEditMan
     dismissed(key, surroundings) {
       dismissedAt.set(key, { surroundings, at: now() })
       if (dismissedAt.size > 200) {
-        dismissedAt.delete(dismissedAt.keys().next().value as string)
+        const oldest = dismissedAt.keys().next().value
+        if (oldest !== undefined) {
+          dismissedAt.delete(oldest)
+        }
       }
       inARow += 1
       if (inARow >= BACKOFF_AFTER_DISMISSALS) {

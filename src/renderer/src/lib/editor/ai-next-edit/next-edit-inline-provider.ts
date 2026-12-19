@@ -155,10 +155,11 @@ export function registerAiNextEdit(monaco: typeof Monaco): Monaco.IDisposable {
       const queue = queues.get(item.modelKey)
       if (reason.kind === monaco.languages.InlineCompletionEndOfLifeReasonKind.Accepted) {
         manners.accepted()
-        if (!queue || queue.hunks[0] !== item.hunk) {
+        const done = queue?.hunks[0]
+        if (!queue || !done || done !== item.hunk) {
           return
         }
-        const done = queue.hunks.shift() as NextEditReplacement
+        queue.hunks.shift()
         queue.oldTexts.shift()
         const delta = done.text.length - (done.endOffset - done.startOffset)
         queue.hunks = queue.hunks.map((h) =>

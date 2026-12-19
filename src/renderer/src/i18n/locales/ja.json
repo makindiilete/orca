@@ -1060,7 +1060,8 @@
         "keywordTab": "タブ",
         "keywordKey": "api キー",
         "keywordLimit": "上限",
-        "saveFailed": "キーを保存できませんでした。"
+        "saveFailed": "キーを保存できませんでした。",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "windowMaterial": {

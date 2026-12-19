@@ -27,7 +27,7 @@ export function createNextEditSpend(
     const today = localDayKey(now())
     if (!record) {
       try {
-        const parsed = JSON.parse(await readFile(filePath, 'utf8')) as Partial<SpendRecord>
+        const parsed: Partial<SpendRecord> = JSON.parse(await readFile(filePath, 'utf8'))
         record =
           typeof parsed.day === 'string' && typeof parsed.usd === 'number' && parsed.usd >= 0
             ? { day: parsed.day, usd: parsed.usd }

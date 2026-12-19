@@ -1565,7 +1565,8 @@
         "keywordTab": "tab",
         "keywordKey": "clé api",
         "keywordLimit": "limite",
-        "saveFailed": "Impossible d'enregistrer la clé."
+        "saveFailed": "Impossible d'enregistrer la clé.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

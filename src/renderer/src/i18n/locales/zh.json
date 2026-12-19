@@ -903,7 +903,8 @@
         "keywordTab": "tab",
         "keywordKey": "api 密钥",
         "keywordLimit": "上限",
-        "saveFailed": "无法保存密钥。"
+        "saveFailed": "无法保存密钥。",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

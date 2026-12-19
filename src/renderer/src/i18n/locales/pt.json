@@ -3070,7 +3070,8 @@
         "keywordTab": "tab",
         "keywordKey": "chave de api",
         "keywordLimit": "limite",
-        "saveFailed": "Não foi possível salvar a chave."
+        "saveFailed": "Não foi possível salvar a chave.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

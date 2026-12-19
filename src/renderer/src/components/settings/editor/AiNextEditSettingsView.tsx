@@ -83,7 +83,7 @@ export function AiNextEditSettingsView({
               onChange={(event) => setCapDraft(event.target.value)}
               onBlur={commitCap}
               onKeyDown={(event) => event.key === 'Enter' && commitCap()}
-              className="h-8 w-20 text-right tabular-nums"
+              className="h-8 w-20 text-right"
               aria-label={t('settings.editor.aiNextEdit.cap', 'Daily spending limit')}
             />
           </div>
@@ -92,10 +92,7 @@ export function AiNextEditSettingsView({
       <div className="space-y-2 py-3" data-settings-row="">
         <div className="flex items-center gap-2">
           <Label>{t('settings.editor.aiNextEdit.key', 'Anthropic API key')}</Label>
-          <Badge
-            variant="outline"
-            className="h-5 gap-1 rounded-full px-2 text-[10px] font-medium text-muted-foreground"
-          >
+          <Badge variant="compactMuted">
             {saved ? <Lock className="size-3" /> : <LockOpen className="size-3" />}
             {saved
               ? t('settings.editor.aiNextEdit.keySaved', 'Saved key, encrypted')
@@ -113,14 +110,17 @@ export function AiNextEditSettingsView({
             type="password"
             value={keyDraft}
             onChange={(event) => setKeyDraft(event.target.value)}
-            placeholder={saved ? '••••••••••••' : 'sk-ant-…'}
-            className="flex-1 text-xs"
+            placeholder={
+              saved ? '••••••••••••' : t('settings.editor.aiNextEdit.keyPlaceholder', 'sk-ant-…')
+            }
+            variant="code"
+            className="flex-1"
             autoComplete="off"
             spellCheck={false}
           />
           <Button
-            size="sm"
-            className="h-7 shrink-0 text-xs"
+            size="xs"
+            className="shrink-0"
             disabled={keyDraft.trim() === ''}
             onClick={() => {
               onSaveKey(keyDraft.trim())
@@ -130,12 +130,7 @@ export function AiNextEditSettingsView({
             {t('settings.editor.aiNextEdit.saveKey', 'Save')}
           </Button>
           {saved ? (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 shrink-0 text-xs text-muted-foreground hover:text-foreground"
-              onClick={onClearKey}
-            >
+            <Button size="xs" variant="ghost" className="shrink-0" onClick={onClearKey}>
               {t('settings.editor.aiNextEdit.clearKey', 'Remove')}
             </Button>
           ) : null}

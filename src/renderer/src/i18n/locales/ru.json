@@ -2130,7 +2130,8 @@
         "keywordTab": "tab",
         "keywordKey": "api-ключ",
         "keywordLimit": "лимит",
-        "saveFailed": "Не удалось сохранить ключ."
+        "saveFailed": "Не удалось сохранить ключ.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

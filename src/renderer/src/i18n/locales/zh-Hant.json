@@ -2004,7 +2004,8 @@
         "keywordTab": "tab",
         "keywordKey": "api 金鑰",
         "keywordLimit": "上限",
-        "saveFailed": "無法儲存金鑰。"
+        "saveFailed": "無法儲存金鑰。",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

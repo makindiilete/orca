@@ -2155,7 +2155,8 @@
         "keywordTab": "tab",
         "keywordKey": "api key",
         "keywordLimit": "limit",
-        "saveFailed": "Could not save the key."
+        "saveFailed": "Could not save the key.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "bots": {

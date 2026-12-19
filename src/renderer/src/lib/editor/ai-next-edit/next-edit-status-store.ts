@@ -46,7 +46,9 @@ export function reportNextEditOutcome(result: NextEditResult): void {
     case 'error':
       set({ outcome: AUTH_ERROR.test(result.message) ? 'no-credentials' : 'error' })
       break
-    default:
+    case 'blocked':
+    case 'disabled':
+    case 'superseded':
       break
   }
 }

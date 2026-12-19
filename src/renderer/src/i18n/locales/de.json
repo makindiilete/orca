@@ -2169,7 +2169,8 @@
         "keywordTab": "tab",
         "keywordKey": "api-schlüssel",
         "keywordLimit": "limit",
-        "saveFailed": "Der Schlüssel konnte nicht gespeichert werden."
+        "saveFailed": "Der Schlüssel konnte nicht gespeichert werden.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

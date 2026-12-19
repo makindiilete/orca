@@ -110,38 +110,40 @@ export function AiNextEditPopoverSegment({
           <SegmentFace view={view} />
         </button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="end" sideOffset={6} className="w-72 space-y-3 p-3">
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-sm font-medium">
-            {t('editor.aiNextEdit.title', 'AI next edit')}
-          </span>
-          <Switch
-            checked={view.state !== 'off'}
-            onCheckedChange={onToggle}
-            aria-label={t('editor.aiNextEdit.title', 'AI next edit')}
-          />
-        </div>
-        <p className="text-xs text-muted-foreground">{description(view, t)}</p>
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">
-              {t('editor.aiNextEdit.spentToday', 'Spent today')}
+      <PopoverContent side="top" align="end" sideOffset={6} className="w-72">
+        <div className="space-y-3 p-3">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-medium">
+              {t('editor.aiNextEdit.title', 'AI next edit')}
             </span>
-            <span className="tabular-nums">
-              {usd(view.spentTodayUsd)} / {usd(view.capUsd)}
-            </span>
+            <Switch
+              checked={view.state !== 'off'}
+              onCheckedChange={onToggle}
+              aria-label={t('editor.aiNextEdit.title', 'AI next edit')}
+            />
           </div>
-          <Progress value={percent} className="h-1.5" />
+          <p className="text-xs text-muted-foreground">{description(view, t)}</p>
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs">
+              <span className="text-muted-foreground">
+                {t('editor.aiNextEdit.spentToday', 'Spent today')}
+              </span>
+              <span className="tabular-nums">
+                {usd(view.spentTodayUsd)} / {usd(view.capUsd)}
+              </span>
+            </div>
+            <Progress value={percent} className="h-1.5" />
+          </div>
+          <Button
+            variant="ghost"
+            size="xs"
+            className="w-full justify-start"
+            onClick={onOpenSettings}
+          >
+            <Settings2 className="size-3.5" />
+            {t('editor.aiNextEdit.openSettings', 'Limit and key settings…')}
+          </Button>
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 w-full justify-start gap-1.5 px-2 text-xs"
-          onClick={onOpenSettings}
-        >
-          <Settings2 className="size-3.5" />
-          {t('editor.aiNextEdit.openSettings', 'Limit and key settings…')}
-        </Button>
       </PopoverContent>
     </Popover>
   )

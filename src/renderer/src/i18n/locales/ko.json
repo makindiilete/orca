@@ -903,7 +903,8 @@
         "keywordTab": "탭",
         "keywordKey": "api 키",
         "keywordLimit": "한도",
-        "saveFailed": "키를 저장하지 못했습니다."
+        "saveFailed": "키를 저장하지 못했습니다.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

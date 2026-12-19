@@ -912,7 +912,8 @@
         "keywordTab": "tab",
         "keywordKey": "clave api",
         "keywordLimit": "límite",
-        "saveFailed": "No se pudo guardar la clave."
+        "saveFailed": "No se pudo guardar la clave.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {

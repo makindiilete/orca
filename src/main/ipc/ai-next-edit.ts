@@ -122,9 +122,11 @@ function getService(store: Store): NextEditService {
 }
 
 function isValidRequest(value: unknown): value is NextEditRequest {
-  const r = value as Partial<NextEditRequest> | null
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+  const r: Partial<Record<keyof NextEditRequest, unknown>> = value
   return (
-    !!r &&
     typeof r.worktreeId === 'string' &&
     typeof r.filePath === 'string' &&
     typeof r.text === 'string' &&

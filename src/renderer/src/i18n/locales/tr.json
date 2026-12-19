@@ -2005,7 +2005,8 @@
         "keywordTab": "tab",
         "keywordKey": "api anahtarı",
         "keywordLimit": "limit",
-        "saveFailed": "Anahtar kaydedilemedi."
+        "saveFailed": "Anahtar kaydedilemedi.",
+        "keyPlaceholder": "sk-ant-…"
       }
     },
     "editorFormatOnSave": {
