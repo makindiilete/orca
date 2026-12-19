@@ -29,6 +29,7 @@ import { registerTypstLanguage } from '../../monaco-languages/register-typst'
 import { registerVueLanguage } from '../../monaco-languages/register-vue'
 import { registerZigLanguage } from '../../monaco-languages/register-zig'
 import { installMonacoDelayerCancellationGuard } from './monaco-delayer-cancellation-guard'
+import { installEditorKeybindings } from '../vscode-keybindings/apply-editor-keybindings'
 import { installMonacoDiffEditorDisposalGuard } from './monaco-diff-editor-disposal'
 import { installMonacoDiffViewportTokenization } from './monaco-diff-viewport-tokenization'
 import { installMonacoPeekReferencesPreviewOptions } from './monaco-peek-preview-options'
@@ -130,6 +131,7 @@ runMonacoSetupSteps([
   // Sandboxed navigator.clipboard blocks Monaco Paste; use trusted IPC as native Cmd+V does.
   ['context-menu paste', () => installMonacoContextMenuPaste(monaco)],
   ['TS worker idle stop', () => installMonacoTsWorkerIdleStop(monaco)],
+  ['VS Code editor keybindings', () => installEditorKeybindings(monaco)],
   // Monaco caches glyph widths, so a plugin font that loads after first paint must re-measure.
   ['plugin font remeasure', () => onPluginFontLoadsChanged(() => monaco.editor.remeasureFonts())]
 ])

@@ -76,6 +76,7 @@ import { updaterApi } from './api/updater/updater-bridge'
 import { docPreviewApi } from './api/document-preview/doc-preview-bridge'
 import { notebookApi } from './api/document-preview/notebook-bridge'
 import { tsLanguageServiceApi } from './api/ts-language-service/ts-language-service-bridge'
+import { editorKeybindingsApi } from './api/editor-keybindings/editor-keybindings-bridge'
 import { fsApi } from './api/filesystem/fs-bridge'
 import { gitApi } from './api/source-control/git-bridge'
 import { uiApi } from './api/window-ui/ui-bridge'
@@ -199,6 +200,7 @@ const api = {
   docPreview: docPreviewApi,
   notebook: notebookApi,
   tsLanguageService: tsLanguageServiceApi,
+  editorKeybindings: editorKeybindingsApi,
   fs: fsApi,
   git: gitApi,
   ui: uiApi,

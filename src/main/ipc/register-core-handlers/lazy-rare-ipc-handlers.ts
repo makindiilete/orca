@@ -12,6 +12,8 @@ export const NOTEBOOK_IPC_CHANNELS = [
   'notebook:shutdownKernel'
 ] as const
 
+export const EDITOR_KEYBINDINGS_IPC_CHANNELS = ['editorKeybindings:read'] as const
+
 export const PET_IPC_CHANNELS = [
   'pet:import',
   'pet:importPetBundle',
@@ -69,6 +71,10 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(TS_LANGUAGE_SERVICE_IPC_CHANNELS, async (ipc) => {
     const { registerTsLanguageServiceHandlers } = await import('../ts-language-service')
     registerTsLanguageServiceHandlers(store, ipc)
+  })
+  registerLazyIpcHandleGroup(EDITOR_KEYBINDINGS_IPC_CHANNELS, async (ipc) => {
+    const { registerEditorKeybindingsHandlers } = await import('../editor-keybindings')
+    registerEditorKeybindingsHandlers(ipc)
   })
   registerLazyIpcHandleGroup(PET_IPC_CHANNELS, async (ipc) => {
     const { registerPetHandlers } = await import('../pets/pet')
