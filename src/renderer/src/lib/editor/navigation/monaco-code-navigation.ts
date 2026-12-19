@@ -139,8 +139,10 @@ export function installMonacoCodeNavigation(monaco: typeof Monaco): () => void {
           return null
         }
         // Our Monaco patch distinguishes passive modifier gestures from click, F12 and Peek.
-        if (context?.isPreview) {
-          return cachedDefinitionPreview(model, position)
+        // Cmd+hover falls through to the full lookup so cross-file symbols underline too.
+        const cached = context?.isPreview ? cachedDefinitionPreview(model, position) : []
+        if (cached.length > 0) {
+          return cached
         }
         const ctx = resolveModelNavContext(model)
         const filePath = ctx?.filePath ?? model.uri.path
