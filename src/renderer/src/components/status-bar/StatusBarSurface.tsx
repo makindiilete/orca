@@ -18,6 +18,8 @@ import { StatusBarUsageArea } from './StatusBarUsageArea'
 import { attachSidewaysWheel } from '../tab-bar/strip/tab-strip-scroll-metrics'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { GitBlameStatusSegment } from './GitBlameStatusSegment'
+import { TypeScriptServiceStatusSegment } from './TypeScriptServiceStatusSegment'
+import { TsServiceEnableDialog } from '../editor/ts-language-service/TsServiceEnableDialog'
 
 const PetStatusSegment = lazyWithPreload(() =>
   import('./PetStatusSegment').then((module) => ({ default: module.PetStatusSegment }))
@@ -121,6 +123,7 @@ export function StatusBarSurface({
             </>
           ) : null}
           {showGitBlame ? <GitBlameStatusSegment /> : null}
+          <TypeScriptServiceStatusSegment />
           {petEnabled ? <PetStatusSegment.WithFallback fallback={null} /> : null}
           {showResourceUsage ? <ResourceUsageStatusSegment.WithFallback fallback={null} /> : null}
           {showPorts ? <PortsStatusSegment.WithFallback fallback={null} /> : null}
@@ -168,6 +171,7 @@ export function StatusBarSurface({
       {/* Why outside the scrolling strip: cleanup progress, resume and updates must stay in view at any width. */}
       <WorkspaceCleanupStatusChip />
       <StatusBarAttentionPill />
+      <TsServiceEnableDialog />
 
       {menuMounted ? (
         <StatusBarVisibilityMenu.WithFallback fallback={null} controller={controller} />

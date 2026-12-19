@@ -14,6 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { EditableMonacoContext } from '../../monaco/editable-monaco-context'
 import { appStoreActions } from '@/store/actions'
+import { TsServiceMenuItem } from '../../ts-language-service/TsServiceMenuItem'
 
 type EditorPanelActionsMenuProps = {
   fileLocationActions?: React.ReactNode
@@ -120,6 +121,7 @@ export function EditorPanelActionsMenu({
             {t('settings.editorKeybindings.vimMode', 'Vim mode')}
           </DropdownMenuCheckboxItem>
         )}
+        {isDiffSurface ? null : <TsServiceMenuItem />}
         {isDiffSurface ? (
           <DropdownMenuCheckboxItem
             checked={diffShowWhitespace}
