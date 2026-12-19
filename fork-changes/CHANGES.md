@@ -6,6 +6,28 @@ Each entry: what it does, why, the commits, how it was proved, and anything left
 
 ---
 
+## 6. AI next-edit engine (in progress, no UI yet)
+
+**Branch:** `feat/ai-next-edit-provider` · **Commit:** `84c2f41ef37`
+
+**What:** the main-process half of Cursor-style "Tab Tab Tab" suggestions. Given the open file, the cursor and recent edits, it asks Claude Haiku 5.5 for the most likely next edit and returns one replacement. Nothing in the editor uses it yet.
+
+**Why:** you asked for AI next-edit prediction like Cursor's. A test run (piece 0) found Haiku got 19 of 20 Nest.js edits right, at about 1 s per suggestion and about $0.0001 each.
+
+**Details:**
+
+- One global switch (`aiNextEditEnabled`), off by default, plus a daily USD cap (`aiNextEditDailyCapUsd`, default $1) that this machine enforces. Cancelled requests count toward the cap too.
+- It waits 300 ms after the last request, and a newer request from the same editor cancels the older one at once.
+- `.env*`, keys and other secret files, and files Git ignores, are never sent.
+- Credentials: an optional saved key (encrypted like Orca's other API keys), otherwise the SDK's own lookup (`ANTHROPIC_API_KEY`, then the `ant auth login` sign-in).
+- The model sits behind a small provider interface, so a faster model can replace it later.
+
+**Proved:** one parser test (a reply always turns into the right edit and never cuts an emoji in half; it fails when that guard is removed). A script ran the real engine against Haiku and checked six cases: an edit back (`getUsers` → `findAll`), an older request superseded by a newer one, a cancel mid-request, a $0 cap, the switch off, and a `.env.local` file blocked. Warm requests take 0.7–0.8 s; the first one takes 1.3–4.7 s.
+
+**Open:** the editor UI (pieces 2–5).
+
+---
+
 ## 5. Image previews stay on screen (fix)
 
 **Branch:** `feat/explorer-arrow-preview` · **Commit:** `9782c05226b`
