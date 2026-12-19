@@ -91,6 +91,13 @@ function isRunning(status: TsServiceStatus): boolean {
   return status.state === 'starting' || status.state === 'ready'
 }
 
+/** The active editor file when it belongs to this workspace; main finds its project from it. */
+function activeFilePathIn(worktreeId: string): string | undefined {
+  const { openFiles, activeFileId } = useAppStore.getState()
+  const file = openFiles.find((entry) => entry.id === activeFileId)
+  return file?.worktreeId === worktreeId ? file.filePath : undefined
+}
+
 export async function enableTsService(
   worktreeId: string,
   options: { stopOthers?: boolean } = {}
@@ -102,7 +109,12 @@ export async function enableTsService(
       others.map((other) => window.api.tsLanguageService.disable({ worktreeId: other.worktreeId }))
     )
   }
-  upsertStatus(await window.api.tsLanguageService.enable({ worktreeId }))
+  upsertStatus(
+    await window.api.tsLanguageService.enable({
+      worktreeId,
+      filePath: activeFilePathIn(worktreeId)
+    })
+  )
   resyncTsServiceWorktree(worktreeId)
 }
 

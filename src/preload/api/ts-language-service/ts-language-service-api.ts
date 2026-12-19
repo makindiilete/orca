@@ -6,7 +6,7 @@ import type {
 } from '../../../shared/editor/ts-language-service/ts-language-service-types'
 
 export type TsLanguageServiceApi = {
-  enable: (args: { worktreeId: string }) => Promise<TsServiceStatus>
+  enable: (args: { worktreeId: string; filePath?: string }) => Promise<TsServiceStatus>
   disable: (args: { worktreeId: string }) => Promise<void>
   statuses: (args: { withMemory?: boolean }) => Promise<TsServiceStatus[]>
   sync: (document: TsServiceDocument) => Promise<void>

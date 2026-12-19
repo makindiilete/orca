@@ -6,6 +6,7 @@ import { resolveDesktopAuthorizedPath } from './filesystem/access/local-file-acc
 import { hasRemoteFilesystemOwner } from './filesystem/access/remote-filesystem-owner'
 import {
   createTsLanguageServiceManager,
+  findTsProjectRoot,
   type TsLanguageServiceManager
 } from '../lsp/ts-language-service-manager'
 import { splitWorktreeIdForFilesystem } from '../../shared/worktree/id'
@@ -69,12 +70,21 @@ async function resolveProjectRoot(store: Store, worktreeId: string): Promise<Pro
   return { rootPath: await resolveDesktopAuthorizedPath(parsed.worktreePath, store) }
 }
 
-async function enable(store: Store, worktreeId: string): Promise<TsServiceStatus> {
+/** filePath picks the project inside the workspace (a workspace can be a parent folder of the project). */
+async function enable(
+  store: Store,
+  worktreeId: string,
+  filePath?: string
+): Promise<TsServiceStatus> {
   const root = await resolveProjectRoot(store, worktreeId)
   if ('unavailable' in root) {
     return root.unavailable
   }
-  return getManager().enable(worktreeId, root.rootPath)
+  const projectRoot =
+    typeof filePath === 'string'
+      ? await findTsProjectRoot(root.rootPath, await resolveDesktopAuthorizedPath(filePath, store))
+      : root.rootPath
+  return getManager().enable(worktreeId, projectRoot)
 }
 
 async function authorizedFile(store: Store, worktreeId: string, filePath: string): Promise<string> {
@@ -88,13 +98,16 @@ export function registerTsLanguageServiceHandlers(
   store: Store,
   ipc: IpcHandleRegistrar = ipcMain
 ): void {
-  ipc.handle('tsLanguageService:enable', async (_event, args: { worktreeId: string }) => {
-    const status = await enable(store, args.worktreeId)
-    if (status.state !== 'unavailable') {
-      persist(store, args.worktreeId, true)
+  ipc.handle(
+    'tsLanguageService:enable',
+    async (_event, args: { worktreeId: string; filePath?: string }) => {
+      const status = await enable(store, args.worktreeId, args.filePath)
+      if (status.state !== 'unavailable') {
+        persist(store, args.worktreeId, true)
+      }
+      return status
     }
-    return status
-  })
+  )
 
   ipc.handle('tsLanguageService:disable', async (_event, args: { worktreeId: string }) => {
     persist(store, args.worktreeId, false)
@@ -115,7 +128,7 @@ export function registerTsLanguageServiceHandlers(
       !running.some((status) => status.worktreeId === document.worktreeId) &&
       persistedWorktreeIds(store).includes(document.worktreeId)
     ) {
-      await enable(store, document.worktreeId)
+      await enable(store, document.worktreeId, filePath)
     }
     await manager?.openOrUpdate({ ...document, filePath })
   })

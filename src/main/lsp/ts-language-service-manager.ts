@@ -32,6 +32,33 @@ export type TsLanguageServiceManagerOptions = {
   measureMemory?: (pids: readonly number[]) => Promise<Map<number, number>>
 }
 
+async function exists(path: string): Promise<boolean> {
+  return access(path).then(
+    () => true,
+    () => false
+  )
+}
+
+/** Nearest folder from the file up to the workspace with a tsconfig/jsconfig, else package.json, else the workspace. */
+export async function findTsProjectRoot(workspaceRoot: string, filePath: string): Promise<string> {
+  if (!isPathInsideOrEqual(workspaceRoot, filePath)) {
+    return workspaceRoot
+  }
+  let packageRoot: string | null = null
+  for (let dir = dirname(filePath); isPathInsideOrEqual(workspaceRoot, dir); dir = dirname(dir)) {
+    if ((await exists(join(dir, 'tsconfig.json'))) || (await exists(join(dir, 'jsconfig.json')))) {
+      return dir
+    }
+    if (!packageRoot && (await exists(join(dir, 'package.json')))) {
+      packageRoot = dir
+    }
+    if (dirname(dir) === dir) {
+      break
+    }
+  }
+  return packageRoot ?? workspaceRoot
+}
+
 /** The project's own TypeScript, searched from the worktree up; Orca's bundled TypeScript 7 has no tsserver. */
 export async function findProjectTsserver(rootPath: string): Promise<string | null> {
   let dir = rootPath
@@ -98,7 +125,8 @@ export function createTsLanguageServiceManager(options: TsLanguageServiceManager
   return {
     async enable(worktreeId: string, rootPath: string): Promise<TsServiceStatus> {
       const existing = projects.get(worktreeId)
-      if (existing && existing.session?.phase().state !== 'failed') {
+      // An unavailable project is checked again: TypeScript may have been installed since.
+      if (existing?.session && existing.session.phase().state !== 'failed') {
         return statusOf(existing)
       }
       if (existing) {
