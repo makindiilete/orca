@@ -56,7 +56,7 @@ describe('parseVsCodeKeybindings', () => {
   })
 
   it('reports a file that is not a VS Code list', () => {
-    expect(parseVsCodeKeybindings('{ "version": 1 }', true).error).toBeDefined()
-    expect(parseVsCodeKeybindings('[ { "key": ', true).error).toBeDefined()
+    expect(parseVsCodeKeybindings('{ "version": 1 }', true).error).toBe('not-a-list')
+    expect(parseVsCodeKeybindings('[ { "key": ', true).error).toBe('invalid-json')
   })
 })

@@ -56,7 +56,7 @@ function apply(monaco: MonacoApi, file: EditorKeybindingsFile): void {
   const isMac = navigator.userAgent.includes('Mac')
   const parsed = parseVsCodeKeybindings(file.text, isMac)
   if (parsed.error) {
-    console.warn(`[editor-keybindings] ${file.path}: ${parsed.error}`)
+    console.warn('[editor-keybindings]', file.path, parsed.error)
     return
   }
   const rules = parsed.rules.flatMap((rule) => toMonacoRule(monaco, rule) ?? [])

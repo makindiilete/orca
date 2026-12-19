@@ -21,7 +21,8 @@ export type VsCodeKeybindingsParse = {
   rules: VsCodeEditorRule[]
   /** Lines for other parts of VS Code (workbench, terminal) or keys Monaco cannot express. */
   skipped: number
-  error?: string
+  /** Set when the file is not a VS Code keybindings array. */
+  error?: 'invalid-json' | 'not-a-list'
 }
 
 const NAMED_KEYS: Record<string, string> = {
@@ -158,11 +159,7 @@ export function parseVsCodeKeybindings(text: string, isMac: boolean): VsCodeKeyb
   const errors: ParseError[] = []
   const parsed: unknown = parseJsonc(text, errors, { allowTrailingComma: true })
   if (errors.length > 0 || !Array.isArray(parsed)) {
-    return {
-      rules: [],
-      skipped: 0,
-      error: 'The file must be a VS Code keybindings list: [ { "key": …, "command": … } ].'
-    }
+    return { rules: [], skipped: 0, error: errors.length > 0 ? 'invalid-json' : 'not-a-list' }
   }
   const rules: VsCodeEditorRule[] = []
   for (const entry of parsed) {
