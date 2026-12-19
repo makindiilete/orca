@@ -151,7 +151,7 @@ function selectDrawnEditorTab(
   state.activateTab?.(tabId, {
     worktreeId,
     preservePreview: true,
-    ...(selection === 'background' ? { recordFocus: false } : {})
+    ...(selection === 'background' ? { recordFocus: false } : { syncSurface: true })
   })
 }
 

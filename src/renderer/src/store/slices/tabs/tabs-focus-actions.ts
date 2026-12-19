@@ -12,6 +12,7 @@ import {
 } from '@/runtime/workspace-layout/intents/layout-owner-pane-intents'
 import { clearPendingFrameDrawnFollow } from '@/runtime/web-session-tabs-sync/frame-drawn/frame-drawn-follow-intent'
 import { focusedTabSelectionKey } from './focused-tab-selection-key'
+import { activeSurfacePatchMatchesState, buildActiveSurfacePatch } from './tabs-surface'
 import { withPreviewEnded } from './tab-preview-flag'
 import { endsPreviewHere, promotePreviewTabsThroughLayoutOwner } from './preview-tab-promotion'
 import {
@@ -202,14 +203,22 @@ export function createTabsFocusActions(
           skipIfActive,
           stampFocus
         )
+        // A frame may have re-derived the visible file from main's stale selection before this activation ran.
+        const surface =
+          opts?.syncSurface && state.activeWorktreeId === worktreeId
+            ? buildActiveSurfacePatch({ ...state, ...patch }, worktreeId, tab.groupId)
+            : null
+        const surfaceChanged =
+          surface !== null && !activeSurfacePatchMatchesState(state, worktreeId, surface)
         if (
+          !surfaceChanged &&
           patch.unifiedTabsByWorktree === undefined &&
           patch.groupsByWorktree === state.groupsByWorktree &&
           patch.activeGroupIdByWorktree === state.activeGroupIdByWorktree
         ) {
           return state
         }
-        return patch
+        return surfaceChanged ? { ...patch, ...surface } : patch
       })
 
       if (outcome.activated) {

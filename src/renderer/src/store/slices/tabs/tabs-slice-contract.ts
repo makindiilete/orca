@@ -102,7 +102,13 @@ export type TabsSlice = {
   activateTab: (
     tabId: string,
     /** Explicit true stamps a workspace visit, false updates selection only. Omit to deduplicate repeated tab focus. */
-    opts?: { preservePreview?: boolean; worktreeId?: string; recordFocus?: boolean }
+    opts?: {
+      preservePreview?: boolean
+      worktreeId?: string
+      recordFocus?: boolean
+      /** Also make the tab the visible surface (activeFileId etc.) when its workspace is active. */
+      syncSurface?: boolean
+    }
   ) => void
   closeUnifiedTabs: (tabIds: readonly string[]) => void
   closeUnifiedTab: (
